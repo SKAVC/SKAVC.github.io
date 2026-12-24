@@ -17,10 +17,7 @@
 <body>
 <a class="atla" href="#projeler">Projelere geç</a>
 <canvas id="sahne" aria-hidden="true"></canvas>
-<header class="ust sar">
-  <a class="foto" href="https://github.com/SKAVC" aria-label="GitHub profilim"><img src="https://avatars.githubusercontent.com/u/237742972?s=112" width="52" height="52" alt=""></a>
-  <nav aria-label="Projelerim"><a href="#ogrenci-portali">Öğrenci Portalı</a><a href="#sandwith">SandWith</a></nav>
-</header>
+<header class="ust sar"><a class="foto" href="https://github.com/SKAVC" aria-label="GitHub profilim"><img src="https://avatars.githubusercontent.com/u/237742972?s=112" width="52" height="52" alt=""></a></header>
 <main>
   <section class="giris" id="giris">
     <h1 class="gizli">Kerim AVCI</h1>
@@ -31,22 +28,25 @@
     </div>
   </section>
 
-  <!-- Yeni proje eklemek için: listeye bir satır, altta aynı adla (d-...) bir dialog. data-kat: derinlik, orta katman, üst katman, gölge -->
+  <!-- Yeni proje eklemek için: listeye bir satır, altta aynı adla (d-...) bir dialog. Sayı sınırı yok.
+       data-genis, data-dar: görüntülerin adı (ad-arka, ad-orta, ad-on.webp). data-kay: arka, orta ve ön katmanın kayması. data-golge: katman gölgesi.
+       data-yer: geniş ve dar ekranda resmin görünen yeri (yüzde). data-logo: resmin üstüne binen logo ve geniş, dar ekrandaki yeri (sol, üst, en) -->
   <section class="projeler" id="projeler" aria-labelledby="h-projeler">
-    <div class="sar">
+    <div class="vitrin" id="vitrin"><div class="sar vitrin-ic">
       <h2 id="h-projeler">Projelerim</h2>
       <div class="yuva" id="yuva"></div>
       <ul class="liste" id="liste">
-        <li><a href="#ogrenci-portali" data-genis="portal.webp" data-dar="portal-dar.webp" data-kat=".34 .45 .05 .3"><b>Öğrenci Portalı</b><span>Web uygulaması</span></a></li>
-        <li><a href="#sandwith" data-genis="sandwith.webp" data-dar="sandwith-dar.webp" data-kat=".8 .12 -.16 0"><b>SandWith</b><span>Oyun, yakında</span></a></li>
+        <li data-genis="portal" data-dar="portal-dar" data-kay=".03 0 -.03" data-golge=".3" data-yer="0 0 0 0"><h3>Öğrenci Portalı</h3><p>Web uygulaması</p><a class="dugme dolu" href="#ogrenci-portali">Projeyi Aç</a></li>
+        <li data-genis="sandwith" data-dar="sandwith-dar" data-kay=".06 0 -.06" data-golge="0" data-yer="50 50 50 62" data-logo="sandwith-logo.webp .545 .06 .41 .12 .05 .76"><h3>SandWith</h3><p>Oyun, yakında</p><a class="dugme dolu" href="#sandwith">Projeyi Aç</a></li>
       </ul>
-    </div>
+      <nav class="ray" id="ray" aria-label="Projeler"></nav>
+    </div></div>
   </section>
 </main>
 <footer class="alt sar"><p>© 2026 Kerim AVCI</p><p><a href="https://github.com/SKAVC">github.com/SKAVC</a><a href="TELIF.txt">Telif ve lisanslar</a></p></footer>
 
-<dialog class="detay" id="d-ogrenci-portali" aria-labelledby="h-portal">
-  <div class="cubuk sar"><button type="button" class="geri">Projelere Dön</button><a href="#sandwith"><span>Sıradaki: </span>SandWith</a></div>
+<dialog class="detay" id="d-ogrenci-portali" aria-labelledby="h-portal" tabindex="-1" autofocus>
+  <div class="cubuk sar"><button type="button" class="geri">Projelere Dön</button><a class="siradaki" href="#"></a></div>
   <section class="ekran"><div class="sar">
     <div class="proje-bas">
       <h2 id="h-portal">Öğrenci Portalı</h2>
@@ -59,10 +59,10 @@
         <a href="/ogrenci-portali-tanitim/gez/#baskan/oneriler"><b>Bölüm Başkanı</b><span>Kararları incele</span></a>
         <a href="/ogrenci-portali-tanitim/gez/#yonetici/kayitlar"><b>Sistem Yöneticisi</b><span>Denetim kayıtlarını gör</span></a>
       </div>
-      <div class="pencere" id="pencere">
+      <div class="derinlik"><div class="pencere" id="pencere" data-yer="0 0">
         <iframe title="Öğrenci Portalı gezintisi" hidden></iframe>
-        <a class="basla" href="/ogrenci-portali-tanitim/gez/"><picture><source media="(max-width: 760px)" srcset="portal-dar.webp"><img src="portal.webp" alt="Öğrenci Portalı, Derslerim ekranı" loading="lazy" decoding="async"></picture><span class="dugme dolu">Gezmeye Başla</span></a>
-      </div>
+        <a class="basla" href="/ogrenci-portali-tanitim/gez/"><picture><source media="(max-width: 560px), (max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 1/1) and (max-width: 1000px)" srcset="portal-dar.webp"><img src="portal.webp" alt="Öğrenci Portalı, Derslerim ekranı" decoding="async"></picture><span class="dugme dolu">Gezmeye Başla</span></a>
+      </div></div>
     </div>
     <p class="proje-bag"><a href="/ogrenci-portali-tanitim/gez/">Tam ekranda gez</a><a href="/ogrenci-portali-tanitim/">Projenin tanıtım sayfası</a></p>
   </div></section>
@@ -76,26 +76,25 @@
   </div></section>
 </dialog>
 
-<dialog class="detay afis" id="d-sandwith" aria-labelledby="h-sandwith">
-  <div class="cubuk sar"><button type="button" class="geri">Projelere Dön</button><a href="#ogrenci-portali"><span>Sıradaki: </span>Öğrenci Portalı</a></div>
-  <section class="kapak">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="sandwith-sahne-dar.webp"><img class="sahne" src="sandwith-sahne.webp" alt="Aşçı kıyafetli bir fare elinde bıçakla bekliyor. Arkasında ışıkları yanan ada restoranı, ufukta denizden yükselen dev bir gölge." loading="lazy" decoding="async"></picture>
+<dialog class="detay afis" id="d-sandwith" aria-labelledby="h-sandwith" tabindex="-1" autofocus>
+  <div class="cubuk sar"><button type="button" class="geri">Projelere Dön</button><a class="siradaki" href="#"></a></div>
+  <section class="kapak" data-yer="50 50" data-yer-dar="38 100">
+    <picture><source media="(max-width: 560px), (max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 1/1) and (max-width: 1000px)" srcset="sandwith-dar.webp"><img class="sahne" src="sandwith.webp" alt="Aşçı kıyafetli bir fare elinde bıçakla bekliyor. Arkasında tepede ışıkları yanan restoran, kumsala oturmuş bir gemi ve denizin içinden yükselen tek gözlü dev." decoding="async"></picture>
     <canvas id="afis" aria-hidden="true"></canvas>
-    <div class="afis-yazi"><h2 id="h-sandwith"><img src="sandwith-logo.webp" alt="SandWith" width="1100" height="390" loading="lazy"></h2><div class="afis-alt"><button type="button" class="dugme dolu" id="kareGit">Oyundan Kareler</button><p>Yakında</p></div></div>
+    <div class="afis-yazi"><h2 id="h-sandwith"><img src="sandwith-logo.webp" alt="SandWith" width="1100" height="390"></h2><div class="afis-alt"><button type="button" class="dugme dolu" id="kareGit">Oyundan Kareler</button><p>Yakında</p></div></div>
   </section>
   <section class="kareler" id="kareler" aria-labelledby="h-kareler">
     <h2 id="h-kareler">Oyundan Kareler</h2>
-    <div class="perde" id="perde" role="group" aria-labelledby="h-kareler">
-      <button type="button" class="kare"><img data-srcset="oyun/menu-dar.webp 960w, oyun/menu-orta.webp 1280w, oyun/menu.webp 1920w" width="1920" height="1080" alt="SandWith'in ana menüsü: solda günün menüsü biçiminde seçenekler, sağda taş fırınlı mutfak, pencereden içeri bakan Tek Gözlü." decoding="async" draggable="false"></button>
-      <button type="button" class="kare"><img data-srcset="oyun/tekgozlu-dar.webp 960w, oyun/tekgozlu-orta.webp 1280w, oyun/tekgozlu.webp 1360w" width="1920" height="1080" alt="Tek Gözlü, batan geminin salonunda konuşuyor: Bana bir sandviç yapacaksın. Dünyanın en iyisini." decoding="async" draggable="false"></button>
-      <button type="button" class="kare"><img data-srcset="oyun/usta-dar.webp 960w, oyun/usta-orta.webp 1280w, oyun/usta.webp 1920w" width="1920" height="1080" alt="Baretli köpek usta, yıkık restoranın önünde bekliyor." decoding="async" draggable="false"></button>
-      <button type="button" class="kare"><img data-srcset="oyun/restoran-dar.webp 960w, oyun/restoran-orta.webp 1280w, oyun/restoran.webp 1630w" width="1920" height="1080" alt="Tamiri biten restoranın önü: kiremit çatı, aşçı fareli SandWith tabelası, kapıda yanan fenerler." decoding="async" draggable="false"></button>
-      <button type="button" class="kare"><img data-srcset="oyun/mutfak-dar.webp 960w, oyun/mutfak.webp 1280w" width="1920" height="1080" alt="Restoranın mutfağı: kesme tahtalı ada tezgâhı, duvarda sipariş panosu." decoding="async" draggable="false"></button>
-      <button type="button" class="kare"><img data-srcset="oyun/ada-dar.webp 960w, oyun/ada-orta.webp 1280w, oyun/ada.webp 1440w" width="1920" height="1080" alt="Ağacın altından adanın ortasına bakış: çayırın ucunda iki basamaklı şelale." decoding="async" draggable="false"></button>
-      <button type="button" class="kare"><img data-srcset="oyun/dovus-dar.webp 960w, oyun/dovus-orta.webp 1280w, oyun/dovus.webp 1920w" width="1920" height="1080" alt="Turşu Adam'ın laboratuvarında kılıçla dövüş." decoding="async" draggable="false"></button>
+    <div class="perde" id="perde" role="group" aria-labelledby="h-kareler" aria-describedby="kareNot">
+      <div class="kare"><img src="oyun/1.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
+      <div class="kare"><img src="oyun/2.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
+      <div class="kare"><img src="oyun/3.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
+      <div class="kare"><img src="oyun/4.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
+      <div class="kare"><img src="oyun/5.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
+      <div class="kare"><img src="oyun/6.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
+      <div class="kare"><img src="oyun/7.webp" width="640" height="360" alt="" decoding="async" draggable="false"></div>
     </div>
-    <img class="tam" alt="">
-    <div class="perde-alt"><button type="button" class="ok geriye" aria-label="Önceki kare"></button><button type="button" class="ok ileri" aria-label="Sonraki kare"></button><button type="button" class="dugme kucult">Küçült</button></div>
+    <div class="perde-alt"><button type="button" class="ok geriye" aria-label="Önceki kare"></button><p id="kareNot">Kareler oyun hazır olunca açılacak.</p><button type="button" class="ok ileri" aria-label="Sonraki kare"></button></div>
   </section>
 </dialog>
 </body>
