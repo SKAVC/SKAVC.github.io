@@ -4,257 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050709">
-<title>KERIM AVCI</title>
-<meta name="description" content="KERIM AVCI, Bilgisayar Programcılığı öğrencisi. Soru sor, yanıtlasın.">
-<meta property="og:title" content="KERIM AVCI">
-<meta property="og:description" content="Bilgisayar Programcılığı öğrencisi. Soru sor, yanıtlasın.">
+<title>Kerim AVCI</title>
+<meta name="description" content="Kerim AVCI: Ankara'da yaşayan, Uşak Üniversitesi'nde Bilgisayar Programcılığı okuyan web geliştirici. Projemi tarayıcıda gezin.">
+<meta property="og:title" content="Kerim AVCI">
+<meta property="og:description" content="Ankara'da yaşıyor, Uşak Üniversitesi'nde Bilgisayar Programcılığı okuyor, web uygulamaları geliştiriyor.">
 <meta property="og:image" content="https://skavc.github.io/paylas.jpg">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/237742972?s=64">
-<style>
-@font-face { font-family: Urbanist; font-weight: 100 900; font-display: swap; src: url(yazi/urbanist-ad.woff2) format("woff2"); }
-@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(yazi/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
-@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(yazi/onest-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
-:root { --gece: #050709; --celik: #8FA3B0; --gumus: #D3DEE5; --isik: #FFFFFF; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body { font: 400 18px/1.5 Onest, system-ui, sans-serif; background: var(--gece); color: var(--gumus); overflow: hidden; -webkit-text-size-adjust: 100%; }
-a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--isik); outline-offset: 6px; border-radius: 4px; }
-#metal { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .5s; }
-#yedek { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-.sayfa { position: relative; display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: clamp(20px, 3.4vw, 52px); pointer-events: none; }
-.sayfa a, .sayfa button { pointer-events: auto; }
-h1 { width: max-content; font-family: Urbanist, Onest, sans-serif; font-size: clamp(38px, 5.9vw, 98px); line-height: 1; font-weight: 600; letter-spacing: -.005em; color: var(--isik); }
-.yanit { align-self: end; max-width: min(30em, 44vw); padding-bottom: clamp(26px, 5vh, 60px); }
-.yanit p { font-size: clamp(20px, 1.75vw, 29px); line-height: 1.38; text-wrap: pretty; }
-.yanit p + p { margin-top: .7em; }
-.yanit .bag { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 24px; }
-.yanit .bag a { padding: 11px 20px; border-radius: 40px; background: var(--gumus); color: var(--gece); font-weight: 650; text-decoration: none; transition: background-color .2s; }
-.yanit .bag a:hover { background: var(--isik); }
-.diller { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; } .diller button { padding: 8px 0; font-size: clamp(17px, 1.35vw, 22px); font-weight: 600; color: var(--celik); transition: color .25s; } .diller button:hover, .diller button[aria-pressed="true"] { color: var(--isik); }
-.yanit > * { animation: gel .5s .1s both cubic-bezier(.2, .8, .2, 1); }
-@keyframes gel { from { opacity: 0; } }
-.sorular { display: grid; grid-template-columns: 13.2em auto; justify-content: start; font-size: clamp(18px, 1.5vw, 24px); }
-.sorular button { padding: 9px 0; font-size: 1em; font-weight: 500; color: var(--celik); text-align: left; transition: color .25s; }
-.sorular button:hover { color: var(--isik); }
-.sorular button[aria-pressed="true"] { color: var(--isik); font-weight: 700; }
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .sayfa { padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); }
-  h1 { font-size: clamp(38px, 12.4vw, 84px); }
-  .yanit { max-width: 34em; padding: 60px 0 16px; } .yanit p { font-size: clamp(17px, 4.6vw, 24px); }
-  .yanit .bag { margin-top: 16px; }
-  .diller { gap: 0 15px; margin-top: 12px; } .diller button { font-size: 16px; }
-  .sorular { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0 16px; } .sorular button { font-size: 17px; padding: 11px 0; }
-  .perde { position: fixed; inset: 46% 0 0; background: linear-gradient(transparent, rgb(5 7 9 / .82) 34%, var(--gece)); pointer-events: none; }
-}
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .sayfa { padding: 16px 24px; } h1 { font-size: 34px; } .yanit { padding-bottom: 8px; max-width: 54vw; } .yanit p { font-size: 15px; } .yanit p + p { margin-top: .3em; }
-  .yanit .bag { margin-top: 10px; } .yanit .bag a { padding: 7px 16px; font-size: 15px; } .sorular, .diller button { font-size: 15px; } .sorular button { padding: 5px 0; } .diller { margin-top: 4px; } .diller button { padding: 4px 0; } .perde { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-</style>
+<link rel="preload" href="yazi/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sayfa.css">
+<script type="module" src="sayfa.js"></script>
 </head>
 <body>
-<img id="yedek" src="kapak.webp" alt="" hidden>
-<canvas id="metal" aria-hidden="true"></canvas>
-<div class="perde"></div>
-<main class="sayfa">
-  <h1 id="ad">KERIM AVCI</h1>
-  <section class="yanit" id="yanit" aria-live="polite"></section>
-  <nav class="sorular" id="sorular" aria-label="Sorular"></nav>
+<a class="atla" href="#hakkimda">İçeriğe geç</a>
+<header class="ust sar">
+  <a class="foto" href="https://github.com/SKAVC" aria-label="GitHub profilim"><img src="https://avatars.githubusercontent.com/u/237742972?s=112" width="52" height="52" alt=""></a>
+  <nav aria-label="Bölümler"><a href="#hakkimda">Hakkımda</a><a href="#proje">Projem</a><a href="#diller">Diller</a><a href="#metal">Sen Dene</a></nav>
+</header>
+<main>
+  <section class="giris" id="giris">
+    <h1 class="gizli">Kerim AVCI</h1>
+    <canvas id="ad" aria-hidden="true"></canvas>
+    <p class="yedek-ad" aria-hidden="true">Kerim AVCI</p>
+    <div class="sar giris-alt">
+      <p>Web uygulamaları geliştiren bir Bilgisayar Programcılığı öğrencisiyim.</p>
+      <div class="dugmeler"><a class="dugme dolu" href="#proje">Projemi Gez</a><a class="dugme" href="https://github.com/SKAVC">GitHub Profilim</a></div>
+    </div>
+  </section>
+
+  <section class="ekran" id="hakkimda" aria-labelledby="h-hakkimda">
+    <div class="sar">
+      <h2 id="h-hakkimda">Ankara ile Uşak Arasında</h2>
+      <canvas id="harita" role="img" aria-label="Türkiye haritasında Ankara ve Uşak, aralarında kuş uçuşu 328 kilometre"></canvas>
+      <div class="sehirler">
+        <button type="button" data-sehir="0" aria-pressed="true"><b>Ankara</b><span>Burada yaşıyorum. Şehirde saat şu an <time id="saat">--:--</time>.</span></button>
+        <button type="button" data-sehir="1" aria-pressed="false"><b>Uşak</b><span>Burada okuyorum: Uşak Üniversitesi, Bilgisayar Programcılığı.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ekran" id="proje" aria-labelledby="h-proje">
+    <div class="sar">
+      <div class="proje-bas">
+        <h2 id="h-proje">Öğrenci Portalı</h2>
+        <p>Öğrenciyi, danışmanı ve bölüm yönetimini tek sitede buluşturan web uygulamam. Gerçek ekranlarını burada gezebilirsin; kayıtlar deneme verisidir.</p>
+      </div>
+      <div class="proje-ic">
+        <div class="gorevler" id="gorevler">
+          <a href="/ogrenci-portali-tanitim/gez/#ogrenci/derslerim"><b>Öğrenci</b><span>Derslerine ve devamsızlığına bak</span></a>
+          <a href="/ogrenci-portali-tanitim/gez/#danisman/posta"><b>Danışman</b><span>Gelen kutusunu aç</span></a>
+          <a href="/ogrenci-portali-tanitim/gez/#baskan/oneriler"><b>Bölüm Başkanı</b><span>Kararları incele</span></a>
+          <a href="/ogrenci-portali-tanitim/gez/#yonetici/kayitlar"><b>Sistem Yöneticisi</b><span>Denetim kayıtlarını gör</span></a>
+        </div>
+        <div class="pencere" id="pencere">
+          <iframe title="Öğrenci Portalı gezintisi" hidden></iframe>
+          <a class="basla" href="/ogrenci-portali-tanitim/gez/"><picture><source media="(max-width: 760px)" srcset="proje-telefon.webp"><img src="proje.webp" alt="Öğrenci Portalı, Derslerim ekranı" decoding="async"></picture><span class="dugme dolu">Gezmeye Başla</span></a>
+        </div>
+      </div>
+      <p class="proje-bag"><a href="/ogrenci-portali-tanitim/gez/">Tam ekranda gez</a><a href="/ogrenci-portali-tanitim/">Projenin tanıtım sayfası</a></p>
+    </div>
+  </section>
+
+  <section class="ekran" id="diller" aria-labelledby="h-diller">
+    <div class="sar diller-ic">
+      <div>
+        <h2 id="h-diller">Kullandığım Diller</h2>
+        <div class="dil-liste" id="dilListe" role="group" aria-label="Dil seç"></div>
+        <p id="dilMetin" aria-live="polite"></p>
+      </div>
+      <div class="logo-kap"><canvas id="logo" tabindex="0" role="img" aria-label="Seçilen dilin metal logosu. Sürükleyerek ya da yön tuşlarıyla döndürebilirsin."></canvas></div>
+    </div>
+  </section>
+
+  <section class="ekran" id="metal" aria-labelledby="h-metal">
+    <div class="sar metal-ic">
+      <h2 id="h-metal">Adını Yaz, Metale Dökülsün</h2>
+      <canvas id="oyun" aria-hidden="true"></canvas>
+      <form id="adForm" autocomplete="off"><label for="adin">Adın</label><input id="adin" type="text" maxlength="14" placeholder="Buraya yaz" enterkeyhint="done" spellcheck="false"></form>
+    </div>
+  </section>
 </main>
-
-<script id="golge" type="x-shader/x-fragment">precision highp float; precision highp sampler2DArray;
-uniform vec2 uBoy; uniform float uZaman, uGecis; uniform int uSifir, uA, uB; uniform sampler2DArray uLogo; uniform vec3 uRenk; uniform vec2 uParalaks; uniform vec2 uBak, uKay; uniform float uOlcek; uniform vec4 uDalga;
-out vec4 renk;
-#define rot(a) mat2(cos(a), -sin(a), sin(a), cos(a))
-float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
-float smax(float a, float b, float k) { return -smin(-a, -b, k); }
-float kapsul(vec3 p, vec3 a, vec3 b, float r) { vec3 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.)) - r; }
-float kutu(vec3 p, vec3 b, float r) { vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
-
-// Çekirdek ve çevresinde dönen beş damla (portaldaki beş ajan)
-float damlalar(vec3 p) {
-  p.xy *= rot(.28); p.yz *= rot(.42 + uBak.y * .5); p.xz *= rot(uBak.x * .6);
-  float d = length(p) - .40 - .018 * sin(p.x * 9. + uZaman * 1.6) * sin(p.y * 8. - uZaman);
-  for (int i = uSifir; i < 5; i++) { float a = uZaman * .55 + float(i) * 1.25664, r = .92 - .13 * sin(uZaman * .8 + float(i) * 2.4); d = smin(d, length(p - vec3(cos(a) * r, .06 * sin(a * 2.), sin(a) * r)) - .165, .30); }
-  return d;
-}
-// </>
-float kod(vec3 p) {
-  p.xz *= rot(uBak.x * .75 + .22); p.yz *= rot(uBak.y * .6);
-  vec3 s = vec3(abs(p.x), sqrt(p.y * p.y + .0016), p.z);
-  float d = kapsul(s, vec3(.94, 0., 0.), vec3(.56, .40, 0.), .115);
-  return smin(d, kapsul(p, vec3(-.17, -.52, 0.), vec3(.17, .52, 0.), .115), .05);
-}
-// Kilit
-float kilit(vec3 p) {
-  p.xz *= rot(uBak.x * .75 - .32); p.yz *= rot(uBak.y * .6);
-  float d = kutu(p - vec3(0., -.30, 0.), vec3(.52, .42, .23), .12);
-  vec3 q = p - vec3(0., .20, 0.); q.y -= clamp(q.y, -.12, .14);
-  float halka = length(vec2(length(q.xy) - .33, q.z)) - .088;
-  d = smin(d, smax(halka, -p.y + .0, .02), .05);
-  d = smax(d, -(length(p.xy - vec2(0., -.23)) - .085), .035);
-  return smax(d, -kutu(p - vec3(0., -.40, 0.), vec3(.036, .15, .5), .02), .035);
-}
-// Diller: logonun uzaklık alanı dokudan okunur, kalınlık ve yuvarlak kenar burada verilir
-float logo(int k, vec3 p) {
-  p.xz *= rot(uBak.x * .75 + .08); p.yz *= rot(uBak.y * .6);
-  float d = textureLod(uLogo, vec3(clamp(p.xy / 1.9 + .5, .004, .996), float(k)), 0.).r + length(max(abs(p.xy) - .94, 0.));
-  float ic = clamp(-d / .24, 0., 1.), kalin = .11 + .13 * ic * (2. - ic) + .07 * (1. - dot(p.xy, p.xy));   // ortası şişkin, kenarı ince: sıvı gibi
-  vec2 w = vec2(d + .05, (abs(p.z) - kalin + .05) * .72); return min(max(w.x, w.y), 0.) + length(max(w, 0.)) - .05;
-}
-float sekil(int k, vec3 p) { if (k == 0) return kod(p); if (k == 1) return damlalar(p); if (k == 2) return kilit(p); return logo(k - 3, p); }
-// sekil() programda tek yerde çağrılır, harita() iki yerde; döngüler uSifir'dan başlar. Böylece program küçük kalır, ilk açılış beklemez.
-float harita(vec3 p) {
-  bool gecis = uA != uB; float d = 0., e = gecis ? sin(uGecis * 3.14159) : 0.; vec3 q = p;
-  if (gecis) q += e * .10 * vec3(sin(p.y * 5. + uZaman * 3.), sin(p.x * 4. - uZaman * 2.), sin(p.y * 4. + p.x * 3.));
-  for (int j = uSifir; j < (gecis ? 2 : 1); j++) { float v = sekil(j == 0 ? uA : uB, q); d = j == 0 ? v : mix(d, v, smoothstep(0., 1., uGecis)); }
-  if (gecis) d = smin(d, length(p) - .52 * e, .35 * e + .01);
-  if (uDalga.w > 0.) { float r = length(p - uDalga.xyz); d += .035 * uDalga.w * sin(r * 26. - (1. - uDalga.w) * 26.) * exp(-r * 2.6); }
-  return d;
-}
-// Stüdyo: karanlık bir salon, fotoğraftaki gibi yumuşak oval ışıklar. Aynı ışıklar metalin üzerinde yansır.
-float isik(vec3 d, vec3 y, vec2 b, float yum) { vec3 n = normalize(y), sag = normalize(cross(vec3(0., 1., 0.), n)), ust = cross(n, sag); float z = dot(d, n); vec2 q = vec2(dot(d, sag), dot(d, ust)) / max(z, .001) / b; return z > 0. ? smoothstep(1. + yum, 1. - yum, length(q)) : 0.; }
-vec3 studyo(vec3 d) {
-  vec3 c = mix(vec3(.010, .014, .019), vec3(.075, .095, .115), smoothstep(-.35, .9, d.y));
-  c += vec3(.16, .20, .24) * smoothstep(.22, .0, abs(d.y + .10 + .10 * sin(d.x * 3.))) * .55;
-  c += vec3(1.9, 2.0, 2.1) * isik(d, vec3(.25, 1.4, .55), vec2(.62, .30), .35);
-  c += uRenk * 2.1 * isik(d, vec3(1.5, .55, .35), vec2(.20, .75), .4);
-  c += vec3(.75, .86, .96) * isik(d, vec3(-1.6, .35, .55), vec2(.15, .85), .45);
-  c += vec3(1.1, 1.18, 1.25) * isik(d, vec3(-.7, .75, 1.2), vec2(.16, .10), .5);
-  c += uRenk * 1.1 * isik(d, vec3(.75, -.55, 1.1), vec2(.55, .10), .6);
-  c += vec3(.9, 1., 1.1) * isik(d, vec3(.9, .5, -1.4), vec2(.35, .22), .5);
-  return c;
-}
-float oval(vec2 p, vec2 m, vec2 b, float a) { p -= m; p *= rot(a); return smoothstep(1.25, .55, length(p / b)); }
-vec3 zemin(vec2 u) {
-  vec2 k = uParalaks * .10; vec3 c = mix(vec3(.0016, .0022, .0030), vec3(.0030, .0044, .0060), smoothstep(-1., 1., u.y));
-  c += vec3(.010, .0145, .019) * exp(-dot(u - uKay, u - uKay) * 1.1);
-  float a = oval(u + k, uKay + vec2(-.76, .50), vec2(.105, .064), .35) + .85 * oval(u + k * 1.4, uKay + vec2(-.80, -.24), vec2(.080, .048), .1) + .8 * oval(u + k * 1.2, uKay + vec2(.86, .10), vec2(.075, .055), -.2) + .30 * oval(u + k * .8, uKay + vec2(-.58, -.16), vec2(.055, .038), .0) + .25 * oval(u + k * .7, uKay + vec2(.70, .86), vec2(.09, .05), .3);
-  return c + vec3(.86, .93, .97) * a * .8;
-}
-void main() {
-  vec2 u = (2. * gl_FragCoord.xy - uBoy) / min(uBoy.x, uBoy.y); vec3 c = zemin(u);
-  vec2 q = (u - uKay) / uOlcek; vec3 o = vec3(0., .02, 4.6), d = normalize(vec3(q * 1.02, -4.2));
-  // Yalnız şekli saran kürenin içi taranır; ekranın geri kalanı bedavaya gelir
-  float k = dot(o, d), s = k * k - dot(o, o) + 1.82, t = 9., son = 0., m = 1e3; bool vur = false; vec3 p;
-  if (s > 0.) { s = sqrt(s); t = -k - s; son = -k + s; }
-  float adim = uA == uB ? .88 : .62, ince = max(uA, uB) > 2 ? .007 : .0022;
-  for (int i = uSifir; i < 72 && t < son; i++) { p = o + d * t; float h = harita(p); m = min(m, h / t); if (h < .0011) { vur = true; break; } t += h * adim; }
-  if (vur) {
-    // İlk dört örnek yüzeyin yönünü, son dördü yansıma yolundaki gölgeyi verir
-    vec3 n = vec3(0.), r = n, x; float g = 1., s = .03;
-    for (int i = uSifir; i < 8; i++) {
-      if (i == 4) { n = normalize(n); r = reflect(d, n); }
-      vec3 k = .5773 * (2. * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.);
-      x = i < 4 ? p + k * ince : p + r * s; float h = harita(x);
-      if (i < 4) n += k * h; else { g = min(g, .25 + h / s); s *= 2.1; }
-    }
-    g = clamp(g, 0., 1.); float f = pow(1. - max(dot(-d, n), 0.), 4.);
-    vec3 y = studyo(normalize(r + .05 * sin(p.yzx * 11.)));
-    c = y * mix(vec3(.80, .87, .92), vec3(1.), f) * mix(.12, 1., g);
-    c += mix(vec3(.20, .26, .31), uRenk * .34, .5) * f * .7;
-  }
-  else c = mix(vec3(.10, .135, .165), c, clamp(m * min(uBoy.x, uBoy.y) * uOlcek * 2.06, 0., 1.));
-  c = c / (1. + c * .28); c = pow(c, vec3(.4545)); c = mix(c, smoothstep(0., 1., c), .45);
-  renk = vec4(c + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255., 1.);
-}
-</script>
-<script>
-"use strict";
-const SORULAR = [
-  { id: "kimsin", soru: "Kimsin?", sekil: 0, yanit: ["Ben Kerim. Bilgisayar Programcılığı öğrencisiyim, web uygulamaları geliştiriyorum.", "Bana aşağıdaki soruları sorabilirsin."], bag: [["GitHub", "https://github.com/SKAVC"]] },
-  { id: "ne-yaptin", soru: "Ne Yaptın?", sekil: 1, yanit: ["Öğrenciyi, danışmanı ve bölüm yönetimini tek yerde buluşturan bir öğrenci portalı yaptım. İçindeki beş yazılım ajanı bölümün verisini izliyor ve yetkili kişiye öneri yazıyor."],
-    bag: [["Siteyi Gez", "https://skavc.github.io/ogrenci-portali-tanitim/gez/"], ["Projeyi Tanı", "https://skavc.github.io/ogrenci-portali-tanitim/"]] },
-  { id: "neyle", soru: "Neyle Çalışıyorsun?", sekil: 3, diller: true, yanit: ["Sunucuda Python, FastAPI ve SQLite. Arayüzde HTML, CSS, JavaScript ve Tailwind. Yapay zekâda Ollama ile kendi bilgisayarımda çalışan Qwen modeli."] },
-  { id: "nelere", soru: "Nelere Dikkat Ediyorsun?", sekil: 2, yanit: ["Portalda öğrencinin sorusu dışarı gönderilmiyor, başvuru yazışmaları ve kararlar şifreli saklanıyor. Ajanlar karar vermiyor, kararı yetkili kişi veriyor.", "Portalın 1121 otomatik testi var."] },
-];
-// Şekiller: 0 </>, 1 damlalar, 2 kilit, 3 ve sonrası logolar. Renk, metale vuran yan ışığın rengidir.
-const NOTR = [.80, .89, .96], DILLER = [["Python", [.20, .52, 1]], ["JavaScript", [1, .80, .08]], ["HTML", [1, .30, .09]], ["CSS", [.52, .25, 1]], ["SQLite", [.10, .62, .95]]];
-const $ = s => document.querySelector(s), SAKIN = matchMedia("(prefers-reduced-motion: reduce)").matches, dugmeler = [];
-SORULAR.forEach((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.soru; b.onclick = () => { history.replaceState(null, "", "#" + s.id); sor(i); }; dugmeler.push(b); $("#sorular").append(b); });
-let secili = -1, sira = 0;
-function sor(i) {
-  if (i === secili) return;
-  secili = i; const s = SORULAR[i];
-  const ic = s.yanit.map(t => Object.assign(document.createElement("p"), { textContent: t }));
-  if (s.bag) { const d = document.createElement("div"); d.className = "bag"; d.append(...s.bag.map(([t, u]) => Object.assign(document.createElement("a"), { textContent: t, href: u }))); ic.push(d); }
-  clearInterval(sira);
-  if (s.diller) {
-    const k = document.createElement("div"); k.className = "diller"; let su = 0;
-    const sec = j => { su = j; [...k.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === j))); metal?.donus(3 + j); };
-    k.append(...DILLER.map(([ad], j) => Object.assign(document.createElement("button"), { type: "button", textContent: ad, onclick: () => { clearInterval(sira); sec(j); } })));
-    ic.push(k); sec(0); if (!SAKIN) sira = setInterval(() => sec((su + 1) % DILLER.length), 2800);
-  }
-  $("#yanit").replaceChildren(...ic); dugmeler.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
-  if (!s.diller) metal?.donus(s.sekil);
-}
-const adresten = () => Math.max(0, SORULAR.findIndex(s => "#" + s.id === location.hash));
-
-function metalKur() {
-  const c = $("#metal"), gl = c.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: /[?&]cek/.test(location.search) });
-  if (!gl) return null;
-  // Tek program: ekran kartı bir kez hazırlar, geçişlerde beklenmez
-  const paralel = gl.getExtension("KHR_parallel_shader_compile"), pr = gl.createProgram(), U = {}; let hazir = false, bozuk = false, logolar = false;
-  for (const [tur, k] of [[gl.VERTEX_SHADER, "void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, $("#golge").textContent.replace(/\/\/.*$/gm, "")]]) { const s = gl.createShader(tur); gl.shaderSource(s, "#version 300 es\n" + k); gl.compileShader(s); gl.attachShader(pr, s); }
-  gl.linkProgram(pr);
-  function hazirMi(bekle) {
-    if (hazir || bozuk) return hazir;
-    if (!bekle && paralel && !gl.getProgramParameter(pr, paralel.COMPLETION_STATUS_KHR)) return false;
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { bozuk = true; console.warn(gl.getProgramInfoLog(pr), gl.getAttachedShaders(pr).map(s => gl.getShaderInfoLog(s)).join()); c.hidden = true; $("#yedek").hidden = false; return false; }
-    gl.useProgram(pr); for (const k of ["uBoy", "uZaman", "uGecis", "uBak", "uKay", "uOlcek", "uDalga", "uSifir", "uA", "uB", "uLogo", "uRenk", "uParalaks"]) U[k] = gl.getUniformLocation(pr, k);
-    c.style.opacity = 1; return hazir = true;
-  }
-  gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.R16F, 160, 160, DILLER.length);
-  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v);
-  const yukle = fetch("logo.bin").then(r => r.arrayBuffer()).then(b => { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 0, 160, 160, DILLER.length, gl.RED, gl.HALF_FLOAT, new Uint16Array(b)); logolar = true; if (SAKIN) ciz(true); });
-  const D = { a: 0, b: 0, g: 1, t: 0, bak: [-.35, .06], hedef: [-.35, .06], dalga: [0, 0, 0, 0], kalite: Math.min(devicePixelRatio || 1, 1.5), kay: [0, 0], olcek: 1, sonHareket: -9, sonraki: null, paralaks: null }, rengi = k => k > 2 ? DILLER[k - 3][1] : NOTR;
-  function boyutla() {
-    const dik = innerWidth <= 760 || innerWidth <= innerHeight, en = Math.min(innerWidth, innerHeight), r = innerWidth / en, y = innerHeight / en;
-    c.width = Math.round(innerWidth * D.kalite); c.height = Math.round(innerHeight * D.kalite); gl.viewport(0, 0, c.width, c.height);
-    D.kay = dik ? [0, y * .25] : [r * .40, -.02]; D.olcek = dik ? Math.min(.98, y * .46) : .98; D.boy = dik ? [.84, .74, .86, .80] : [.94, .88, 1, .86];
-  }
-  function ciz(bekle) {
-    if (!hazirMi(bekle)) return false;
-    const a = D.g < 1 ? D.a : D.b, b = D.g > 0 ? D.b : D.a, e = D.g * D.g * (3 - 2 * D.g), boy = k => D.boy[Math.min(k, 3)], ra = rengi(D.a), rb = rengi(D.b);
-    gl.uniform2f(U.uBoy, c.width, c.height); gl.uniform1f(U.uZaman, D.t); gl.uniform1f(U.uGecis, D.g); gl.uniform1i(U.uSifir, 0); gl.uniform1i(U.uA, a); gl.uniform1i(U.uB, b);
-    gl.uniform3f(U.uRenk, ...ra.map((v, i) => v + (rb[i] - v) * e)); gl.uniform2f(U.uParalaks, ...(D.paralaks || D.bak));
-    gl.uniform2f(U.uBak, ...D.bak); gl.uniform2f(U.uKay, ...D.kay); gl.uniform1f(U.uOlcek, D.olcek * (boy(D.a) * (1 - e) + boy(D.b) * e)); gl.uniform4f(U.uDalga, ...D.dalga); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    return true;
-  }
-  // İmlecin sahnedeki yeri: şekil oraya döner, tıklanan yerde metal dalgalanır
-  const yer = e => { const en = Math.min(innerWidth, innerHeight); return [(2 * e.clientX - innerWidth) / en - D.kay[0], (innerHeight - 2 * e.clientY) / en - D.kay[1]]; };
-  addEventListener("pointermove", e => {
-    const [x, y] = yer(e); D.hedef = [Math.max(-.85, Math.min(.85, x * .55)), Math.max(-.32, Math.min(.38, y * .30 - .05))]; D.sonHareket = D.t;
-    if (SAKIN) { D.bak = [...D.hedef]; ciz(true); }
-  });
-  c.addEventListener("pointerdown", e => { const [x, y] = yer(e); D.dalga = [x / D.olcek, y / D.olcek, .4, 1]; });
-  let once = 0, yavas = 0, hizli = 0;
-  function kare(z) {
-    const gercek = z - once, dt = Math.min(.05, gercek / 1000); once = z; D.t += dt;
-    if (D.t - D.sonHareket > 3) D.hedef = [-.35 + .38 * Math.sin(D.t * .45), .04 + .07 * Math.sin(D.t * .7)];   // dokunulmayınca kendi etrafına bakınır
-    D.bak = D.bak.map((v, i) => v + (D.hedef[i] - v) * (1 - Math.exp(-dt * 5)));
-    // Yeni soru geçiş sürerken gelirse şekil sıçramaz: süren geçiş hızlanıp biter, sonra yenisi başlar
-    if (D.g < 1 && hazir && (logolar || Math.max(D.a, D.b) < 3)) D.g = Math.min(1, D.g + dt / (D.sonraki === null ? 1 : .35));
-    if (D.g === 1 && D.sonraki !== null) { D.a = D.b; D.b = D.sonraki; D.sonraki = null; D.g = D.a === D.b ? 1 : 0; }
-    if (D.dalga[3] > 0) D.dalga[3] = Math.max(0, D.dalga[3] - dt / 1.6);
-    // Bilgisayar yetişemiyorsa çözünürlük düşer
-    if (gercek > 21 && gercek < 400) yavas++; else hizli++;
-    if (yavas + hizli > 40) { if (yavas > 22 && D.kalite > .5) { D.kalite = Math.max(.5, D.kalite * .8); boyutla(); } yavas = hizli = 0; }
-    ciz(); requestAnimationFrame(kare);
-  }
-  boyutla(); addEventListener("resize", () => { boyutla(); ciz(SAKIN); });
-  c.addEventListener("webglcontextlost", () => { c.hidden = true; $("#yedek").hidden = false; });
-  return { D, ciz, boyutla, yukle, basla() { if (SAKIN || /[?&]cek/.test(location.search)) ciz(true); else requestAnimationFrame(z => { once = z; kare(z); }); },
-    donus(s) {
-      if (SAKIN) { D.a = D.b = s; D.g = 1; ciz(true); } else if (D.g > 0 && D.g < 1) D.sonraki = s;
-      else if (D.g === 0) { D.b = s; if (D.a === s) D.g = 1; } else if (s !== D.b) { D.a = D.b; D.b = s; D.g = 0; }
-    } };
-}
-const metal = metalKur();
-if (metal) { const i = adresten(); metal.D.a = metal.D.b = SORULAR[i].diller ? 0 : SORULAR[i].sekil; metal.D.g = 1; metal.basla(); } else { $("#metal").hidden = true; $("#yedek").hidden = false; }
-sor(adresten()); addEventListener("hashchange", () => sor(adresten()));
-</script>
+<footer class="alt sar"><p>© 2026 Kerim AVCI</p><p><a href="https://github.com/SKAVC">github.com/SKAVC</a><a href="TELIF.txt">Telif ve lisanslar</a></p></footer>
 </body>
 </html>

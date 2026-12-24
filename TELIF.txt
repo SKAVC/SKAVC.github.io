@@ -1,4 +1,5 @@
-© 2026 KERIM AVCI. Tüm hakları saklıdır.
-Bu sayfadaki metin, tasarım ve kod izinsiz kopyalanamaz, çoğaltılamaz ve yayımlanamaz.
-Urbanist ve Onest yazı tipleri SIL Open Font License 1.1 ile kullanılmıştır (yazi klasörü).
-Python, JavaScript, HTML5, CSS ve SQLite logolarının çizimleri Simple Icons'tan (CC0) alınmıştır; logolar ve adlar sahiplerinin markasıdır, yalnız kullanılan dilleri göstermek için yer alır.
+© 2026 Kerim AVCI. Tüm hakları saklıdır.
+
+Yazı tipleri: Anton (© The Anton Project Authors) ve Onest (© The Onest Project Authors), SIL Open Font License 1.1. Lisans metinleri yazi/ klasöründedir.
+Dil logolarının çizimleri: Simple Icons (CC0). Logolar sahiplerinin markalarıdır.
+Harita sınırı: Natural Earth (kamu malı).
