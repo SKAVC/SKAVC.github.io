@@ -50,10 +50,11 @@ const saat = () => { $("#saat").textContent = new Intl.DateTimeFormat("tr-TR", {
 
 // 3. Proje: gerçek ekranlardan oluşan gezinti, sayfanın içinde açılır. Dar ekranda bağlantılar tam ekran gezintiye gider.
 const pencere = $("#pencere"), cerceve = pencere.querySelector("iframe"), gorevler = [...document.querySelectorAll("#gorevler a")];
-cerceve.addEventListener("load", () => { cerceve.dataset.hazir = "1"; pencere.classList.add("acik"); });
-const gez = (a, adres) => { cerceve.hidden = false; if (cerceve.dataset.hazir) cerceve.contentWindow.location.replace(adres); else cerceve.src = adres; gorevler.forEach(g => g === a ? g.setAttribute("aria-current", "true") : g.removeAttribute("aria-current")); };
+// Kapak, gezintinin ilk ekranı gerçekten çizilince kalkar
+cerceve.addEventListener("load", () => { cerceve.dataset.hazir = "1"; const son = Date.now() + 8000, bak = () => { let r = null; try { r = cerceve.contentDocument.querySelector("#ekran img"); } catch { } if ((r && r.complete) || Date.now() > son) { pencere.classList.add("acik"); cerceve.focus(); } else setTimeout(bak, 80); }; bak(); });
+const gez = (a, adres) => { cerceve.hidden = false; if (cerceve.dataset.hazir) cerceve.contentWindow.location.replace(adres); else { cerceve.src = adres; pencere.querySelector(".basla .dugme").textContent = "Açılıyor…"; } gorevler.forEach(g => g === a ? g.setAttribute("aria-current", "true") : g.removeAttribute("aria-current")); };
 gorevler.forEach(a => a.addEventListener("click", e => { if (dar.matches || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); gez(a, a.href); }));
-pencere.querySelector(".basla").addEventListener("click", e => { if (dar.matches || e.ctrlKey || e.metaKey) return; e.preventDefault(); gez(gorevler[0], gorevler[0].href); cerceve.focus(); });
+pencere.querySelector(".basla").addEventListener("click", e => { if (dar.matches || e.ctrlKey || e.metaKey) return; e.preventDefault(); gez(gorevler[0], gorevler[0].href); });
 
 // 4. Diller
 const METIN = ["Sunucu tarafında Python ve FastAPI kullanıyorum: hesaplar, kurallar, yetkiler.", "Ekranlar JavaScript'le çalışıyor. Şu an çevirdiğin metal de JavaScript ve WebGL ile çiziliyor.", "Sayfaların iskeletini HTML ile kuruyorum. Portalda tek bir HTML dosyası var, her ekran onun içinde açılıyor.", "Görünüm, düzen ve hareket CSS ile. Portalda yanında Tailwind de var.", "Kayıtları SQLite'ta tutuyorum: kurulum istemez, tek dosyayla taşınır."];
