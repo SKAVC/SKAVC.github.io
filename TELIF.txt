@@ -2,4 +2,4 @@
 
 Yazı tipleri: Anton (© The Anton Project Authors) ve Onest (© The Onest Project Authors), SIL Open Font License 1.1. Lisans metinleri yazi/ klasöründedir.
 Dil logolarının çizimleri: Simple Icons (CC0). Logolar sahiplerinin markalarıdır.
-SandWith adı, logosu ve kapak görselleri Kerim AVCI'ye aittir; izinsiz kullanılamaz.
+SandWith adı, logosu, kapak görselleri ve oyun görüntüleri Kerim AVCI'ye aittir; izinsiz kullanılamaz.
