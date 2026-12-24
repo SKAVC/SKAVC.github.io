@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050709">
-<title>Kerim AVCI</title>
-<meta name="description" content="Kerim AVCI, Bilgisayar Programcılığı öğrencisi. Soru sor, yanıtlasın.">
-<meta property="og:title" content="Kerim AVCI">
+<title>KERIM AVCI</title>
+<meta name="description" content="KERIM AVCI, Bilgisayar Programcılığı öğrencisi. Soru sor, yanıtlasın.">
+<meta property="og:title" content="KERIM AVCI">
 <meta property="og:description" content="Bilgisayar Programcılığı öğrencisi. Soru sor, yanıtlasın.">
 <meta property="og:image" content="https://skavc.github.io/paylas.jpg">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/237742972?s=64">
 <style>
-@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url(yazi/anybody-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
-@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url(yazi/anybody-latin-ext.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
+@font-face { font-family: Urbanist; font-weight: 100 900; font-display: swap; src: url(yazi/urbanist-ad.woff2) format("woff2"); }
 @font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(yazi/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
 @font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(yazi/onest-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
 :root { --gece: #050709; --celik: #8FA3B0; --gumus: #D3DEE5; --isik: #FFFFFF; }
@@ -21,22 +20,22 @@ html, body { height: 100%; }
 body { font: 400 18px/1.5 Onest, system-ui, sans-serif; background: var(--gece); color: var(--gumus); overflow: hidden; -webkit-text-size-adjust: 100%; }
 a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--isik); outline-offset: 6px; border-radius: 4px; }
-#metal { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#metal { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .5s; }
 #yedek { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .sayfa { position: relative; display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: clamp(20px, 3.4vw, 52px); pointer-events: none; }
 .sayfa a, .sayfa button { pointer-events: auto; }
-h1 { width: max-content; font-family: Anybody, Onest, sans-serif; font-size: clamp(38px, 6.3vw, 104px); line-height: .95; font-weight: 700; letter-spacing: -.025em; color: var(--isik); }
-h1 span { display: inline-block; font-stretch: calc(100% + var(--en, 0) * 1%); }
+h1 { width: max-content; font-family: Urbanist, Onest, sans-serif; font-size: clamp(38px, 5.9vw, 98px); line-height: 1; font-weight: 600; letter-spacing: -.005em; color: var(--isik); }
 .yanit { align-self: end; max-width: min(30em, 44vw); padding-bottom: clamp(26px, 5vh, 60px); }
 .yanit p { font-size: clamp(20px, 1.75vw, 29px); line-height: 1.38; text-wrap: pretty; }
 .yanit p + p { margin-top: .7em; }
 .yanit .bag { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 24px; }
 .yanit .bag a { padding: 11px 20px; border-radius: 40px; background: var(--gumus); color: var(--gece); font-weight: 650; text-decoration: none; transition: background-color .2s; }
 .yanit .bag a:hover { background: var(--isik); }
-.yanit > * { animation: gel .6s .25s both cubic-bezier(.2, .8, .2, 1); }
-@keyframes gel { from { opacity: 0; filter: blur(8px); } }
+.diller { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; } .diller button { padding: 8px 0; font-size: clamp(17px, 1.35vw, 22px); font-weight: 600; color: var(--celik); transition: color .25s; } .diller button:hover, .diller button[aria-pressed="true"] { color: var(--isik); }
+.yanit > * { animation: gel .5s .1s both cubic-bezier(.2, .8, .2, 1); }
+@keyframes gel { from { opacity: 0; } }
 .sorular { display: grid; grid-template-columns: 13.2em auto; justify-content: start; font-size: clamp(18px, 1.5vw, 24px); }
-.sorular button { padding: 9px 0; font-size: 1em; font-weight: 500; color: var(--celik); text-align: left; transition: color .25s, font-weight .3s; }
+.sorular button { padding: 9px 0; font-size: 1em; font-weight: 500; color: var(--celik); text-align: left; transition: color .25s; }
 .sorular button:hover { color: var(--isik); }
 .sorular button[aria-pressed="true"] { color: var(--isik); font-weight: 700; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -44,12 +43,13 @@ h1 span { display: inline-block; font-stretch: calc(100% + var(--en, 0) * 1%); }
   h1 { font-size: clamp(38px, 12.4vw, 84px); }
   .yanit { max-width: 34em; padding: 60px 0 16px; } .yanit p { font-size: clamp(17px, 4.6vw, 24px); }
   .yanit .bag { margin-top: 16px; }
+  .diller { gap: 0 15px; margin-top: 12px; } .diller button { font-size: 16px; }
   .sorular { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0 16px; } .sorular button { font-size: 17px; padding: 11px 0; }
   .perde { position: fixed; inset: 46% 0 0; background: linear-gradient(transparent, rgb(5 7 9 / .82) 34%, var(--gece)); pointer-events: none; }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .sayfa { padding: 16px 24px; } h1 { font-size: 34px; } .yanit { padding-bottom: 8px; max-width: 54vw; } .yanit p { font-size: 15px; } .yanit p + p { margin-top: .3em; }
-  .yanit .bag { margin-top: 10px; } .yanit .bag a { padding: 7px 16px; font-size: 15px; } .sorular { font-size: 15px; } .sorular button { padding: 5px 0; } .perde { display: none; }
+  .yanit .bag { margin-top: 10px; } .yanit .bag a { padding: 7px 16px; font-size: 15px; } .sorular, .diller button { font-size: 15px; } .sorular button { padding: 5px 0; } .diller { margin-top: 4px; } .diller button { padding: 4px 0; } .perde { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -59,76 +59,35 @@ h1 span { display: inline-block; font-stretch: calc(100% + var(--en, 0) * 1%); }
 <canvas id="metal" aria-hidden="true"></canvas>
 <div class="perde"></div>
 <main class="sayfa">
-  <h1 aria-label="Kerim AVCI" id="ad"></h1>
+  <h1 id="ad">KERIM AVCI</h1>
   <section class="yanit" id="yanit" aria-live="polite"></section>
   <nav class="sorular" id="sorular" aria-label="Sorular"></nav>
 </main>
 
-<script id="golge" type="x-shader/x-fragment">precision highp float;
-uniform vec2 uBoy; uniform float uZaman, uGecis; uniform int uSifir; uniform vec2 uBak, uKay; uniform float uOlcek; uniform vec4 uDalga;
+<script id="golge" type="x-shader/x-fragment">precision highp float; precision highp sampler2DArray;
+uniform vec2 uBoy; uniform float uZaman, uGecis; uniform int uSifir, uA, uB; uniform sampler2DArray uLogo; uniform vec3 uRenk; uniform vec2 uParalaks; uniform vec2 uBak, uKay; uniform float uOlcek; uniform vec4 uDalga;
 out vec4 renk;
 #define rot(a) mat2(cos(a), -sin(a), sin(a), cos(a))
 float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
 float smax(float a, float b, float k) { return -smin(-a, -b, k); }
-float elips(vec3 p, vec3 r) { float k0 = length(p / r), k1 = length(p / (r * r)); return k0 * (k0 - 1.) / k1; }
 float kapsul(vec3 p, vec3 a, vec3 b, float r) { vec3 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.)) - r; }
-float konik(vec3 p, vec3 a, vec3 b, float r1, float r2) { vec3 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h) - mix(r1, r2, h); }
 float kutu(vec3 p, vec3 b, float r) { vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
 
-#ifdef S0
-// 0: büst. Baş boyundan bağımsız döner (imlece bakar), omuzlar yerinde kalır.
-float bust(vec3 p) {
-  vec3 g = p; g.xz *= rot(-.42); vec3 s = vec3(sqrt(g.x * g.x + .004), g.yz);
-  vec3 h = p - vec3(0., .02, -.08); h.yz *= rot(-uBak.y); h.xz *= rot(uBak.x); h += vec3(0., .02, .08); vec3 f = vec3(sqrt(h.x * h.x + .00012), h.yz);
-  float d = elips(h - vec3(0., .60, -.07), vec3(.375, .425, .47));
-  d = smin(d, elips(h - vec3(0., .29, .10), vec3(.285, .40, .335)), .16);
-  d = smin(d, kapsul(f, vec3(.225, .12, .02), vec3(.07, -.075, .30), .085), .13);
-  d = smin(d, elips(h - vec3(0., -.075, .335), vec3(.095, .07, .075)), .10);
-  d = smin(d, elips(f - vec3(.185, .315, .265), vec3(.095, .055, .095)), .15);
-  d = smax(d, -elips(f - vec3(.245, .13, .40), vec3(.060, .12, .085)), .16);
-  d = smin(d, kapsul(f, vec3(.045, .505, .405), vec3(.225, .515, .305), .034), .075);
-  d = smax(d, -elips(f - vec3(.135, .425, .462), vec3(.088, .048, .085)), .07);
-  d = smin(d, elips(f - vec3(.135, .416, .345), vec3(.066, .036, .046)), .045);
-  d = smax(d, -kapsul(f, vec3(.090, .396, .398), vec3(.180, .400, .372), .004), .016);
-  d = smin(d, konik(h, vec3(0., .475, .405), vec3(0., .265, .525), .024, .040), .075);
-  d = smin(d, length(f - vec3(.042, .248, .455)) - .028, .05);
-  d = smin(d, elips(h - vec3(0., .10, .29), vec3(.13, .10, .115)), .12);
-  d = smin(d, elips(h - vec3(0., .124, .384), vec3(.086, .021, .050)), .030);
-  d = smin(d, elips(h - vec3(0., .077, .380), vec3(.070, .025, .050)), .026);
-  vec3 k = f - vec3(.372, .40, -.05); k.xz *= rot(.45); float kulak = elips(k, vec3(.032, .115, .072)); kulak = smax(kulak, -elips(k - vec3(.026, .01, .012), vec3(.024, .075, .042)), .025);
-  d = smin(d, kulak, .035);
-  float b = konik(g, vec3(0., .12, -.12), vec3(0., -.55, -.17), .20, .235);
-  b = smin(b, kapsul(s, vec3(.225, .15, -.12), vec3(.05, -.52, .045), .036), .12);
-  b = smin(b, elips(g - vec3(0., -.16, .05), vec3(.05, .075, .05)), .08);
-  b = smin(b, konik(s, vec3(.10, -.20, -.22), vec3(.72, -.60, -.17), .11, .17), .20);
-  b = smin(b, elips(g - vec3(0., -.84, -.12), vec3(.80, .36, .25)), .16);
-  b = smin(b, elips(s - vec3(.84, -.84, -.12), vec3(.26, .31, .27)), .16);
-  b = smin(b, elips(s - vec3(.35, -.98, .02), vec3(.40, .29, .25)), .16);
-  b = smin(b, elips(g - vec3(0., -1.35, -.12), vec3(.74, .60, .30)), .2);
-  b = smin(b, kapsul(s, vec3(.08, -.590, .060), vec3(.62, -.535, -.02), .022), .10);
-  return smin(d, b, .09);
-}
-#endif
-#ifdef S1
-// 1: çekirdek ve çevresinde dönen beş damla (portaldaki beş ajan)
+// Çekirdek ve çevresinde dönen beş damla (portaldaki beş ajan)
 float damlalar(vec3 p) {
   p.xy *= rot(.28); p.yz *= rot(.42 + uBak.y * .5); p.xz *= rot(uBak.x * .6);
   float d = length(p) - .40 - .018 * sin(p.x * 9. + uZaman * 1.6) * sin(p.y * 8. - uZaman);
   for (int i = uSifir; i < 5; i++) { float a = uZaman * .55 + float(i) * 1.25664, r = .92 - .13 * sin(uZaman * .8 + float(i) * 2.4); d = smin(d, length(p - vec3(cos(a) * r, .06 * sin(a * 2.), sin(a) * r)) - .165, .30); }
   return d;
 }
-#endif
-#ifdef S2
-// 2: </>
+// </>
 float kod(vec3 p) {
   p.xz *= rot(uBak.x * .75 + .22); p.yz *= rot(uBak.y * .6);
   vec3 s = vec3(abs(p.x), sqrt(p.y * p.y + .0016), p.z);
   float d = kapsul(s, vec3(.94, 0., 0.), vec3(.56, .40, 0.), .115);
   return smin(d, kapsul(p, vec3(-.17, -.52, 0.), vec3(.17, .52, 0.), .115), .05);
 }
-#endif
-#ifdef S3
-// 3: kilit
+// Kilit
 float kilit(vec3 p) {
   p.xz *= rot(uBak.x * .75 - .32); p.yz *= rot(uBak.y * .6);
   float d = kutu(p - vec3(0., -.30, 0.), vec3(.52, .42, .23), .12);
@@ -138,35 +97,39 @@ float kilit(vec3 p) {
   d = smax(d, -(length(p.xy - vec2(0., -.23)) - .085), .035);
   return smax(d, -kutu(p - vec3(0., -.40, 0.), vec3(.036, .15, .5), .02), .035);
 }
-#endif
-float harita(vec3 p) {
-#ifdef GECIS
-  float e = sin(uGecis * 3.14159); vec3 q = p + e * .10 * vec3(sin(p.y * 5. + uZaman * 3.), sin(p.x * 4. - uZaman * 2.), sin(p.y * 4. + p.x * 3.));
-  float d = mix(SA(q), SB(q), smoothstep(0., 1., uGecis));
-  d = smin(d, length(p) - .52 * e, .35 * e + .01);
-#else
-  float d = SA(p);
-#endif
-  float r = length(p - uDalga.xyz); return d + .035 * uDalga.w * sin(r * 26. - (1. - uDalga.w) * 26.) * exp(-r * 2.6);
+// Diller: logonun uzaklık alanı dokudan okunur, kalınlık ve yuvarlak kenar burada verilir
+float logo(int k, vec3 p) {
+  p.xz *= rot(uBak.x * .75 + .08); p.yz *= rot(uBak.y * .6);
+  float d = textureLod(uLogo, vec3(clamp(p.xy / 1.9 + .5, .004, .996), float(k)), 0.).r + length(max(abs(p.xy) - .94, 0.));
+  float ic = clamp(-d / .24, 0., 1.), kalin = .11 + .13 * ic * (2. - ic) + .07 * (1. - dot(p.xy, p.xy));   // ortası şişkin, kenarı ince: sıvı gibi
+  vec2 w = vec2(d + .05, (abs(p.z) - kalin + .05) * .72); return min(max(w.x, w.y), 0.) + length(max(w, 0.)) - .05;
 }
-// Döngüler uSifir'dan başlar: derleyici döngüyü açıp programı büyütmesin
-vec3 normal(vec3 p, float e) { vec3 n = vec3(0.); for (int i = uSifir; i < 4; i++) { vec3 k = .5773 * (2. * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.); n += k * harita(p + k * e); } return normalize(n); }
+float sekil(int k, vec3 p) { if (k == 0) return kod(p); if (k == 1) return damlalar(p); if (k == 2) return kilit(p); return logo(k - 3, p); }
+// sekil() programda tek yerde çağrılır, harita() iki yerde; döngüler uSifir'dan başlar. Böylece program küçük kalır, ilk açılış beklemez.
+float harita(vec3 p) {
+  bool gecis = uA != uB; float d = 0., e = gecis ? sin(uGecis * 3.14159) : 0.; vec3 q = p;
+  if (gecis) q += e * .10 * vec3(sin(p.y * 5. + uZaman * 3.), sin(p.x * 4. - uZaman * 2.), sin(p.y * 4. + p.x * 3.));
+  for (int j = uSifir; j < (gecis ? 2 : 1); j++) { float v = sekil(j == 0 ? uA : uB, q); d = j == 0 ? v : mix(d, v, smoothstep(0., 1., uGecis)); }
+  if (gecis) d = smin(d, length(p) - .52 * e, .35 * e + .01);
+  if (uDalga.w > 0.) { float r = length(p - uDalga.xyz); d += .035 * uDalga.w * sin(r * 26. - (1. - uDalga.w) * 26.) * exp(-r * 2.6); }
+  return d;
+}
 // Stüdyo: karanlık bir salon, fotoğraftaki gibi yumuşak oval ışıklar. Aynı ışıklar metalin üzerinde yansır.
 float isik(vec3 d, vec3 y, vec2 b, float yum) { vec3 n = normalize(y), sag = normalize(cross(vec3(0., 1., 0.), n)), ust = cross(n, sag); float z = dot(d, n); vec2 q = vec2(dot(d, sag), dot(d, ust)) / max(z, .001) / b; return z > 0. ? smoothstep(1. + yum, 1. - yum, length(q)) : 0.; }
 vec3 studyo(vec3 d) {
   vec3 c = mix(vec3(.010, .014, .019), vec3(.075, .095, .115), smoothstep(-.35, .9, d.y));
   c += vec3(.16, .20, .24) * smoothstep(.22, .0, abs(d.y + .10 + .10 * sin(d.x * 3.))) * .55;
   c += vec3(1.9, 2.0, 2.1) * isik(d, vec3(.25, 1.4, .55), vec2(.62, .30), .35);
-  c += vec3(1.35, 1.5, 1.62) * isik(d, vec3(1.5, .55, .35), vec2(.20, .75), .4);
+  c += uRenk * 2.1 * isik(d, vec3(1.5, .55, .35), vec2(.20, .75), .4);
   c += vec3(.75, .86, .96) * isik(d, vec3(-1.6, .35, .55), vec2(.15, .85), .45);
   c += vec3(1.1, 1.18, 1.25) * isik(d, vec3(-.7, .75, 1.2), vec2(.16, .10), .5);
-  c += vec3(.55, .63, .70) * isik(d, vec3(.75, -.55, 1.1), vec2(.55, .10), .6);
+  c += uRenk * 1.1 * isik(d, vec3(.75, -.55, 1.1), vec2(.55, .10), .6);
   c += vec3(.9, 1., 1.1) * isik(d, vec3(.9, .5, -1.4), vec2(.35, .22), .5);
   return c;
 }
 float oval(vec2 p, vec2 m, vec2 b, float a) { p -= m; p *= rot(a); return smoothstep(1.25, .55, length(p / b)); }
 vec3 zemin(vec2 u) {
-  vec2 k = uBak * .10; vec3 c = mix(vec3(.0016, .0022, .0030), vec3(.0030, .0044, .0060), smoothstep(-1., 1., u.y));
+  vec2 k = uParalaks * .10; vec3 c = mix(vec3(.0016, .0022, .0030), vec3(.0030, .0044, .0060), smoothstep(-1., 1., u.y));
   c += vec3(.010, .0145, .019) * exp(-dot(u - uKay, u - uKay) * 1.1);
   float a = oval(u + k, uKay + vec2(-.76, .50), vec2(.105, .064), .35) + .85 * oval(u + k * 1.4, uKay + vec2(-.80, -.24), vec2(.080, .048), .1) + .8 * oval(u + k * 1.2, uKay + vec2(.86, .10), vec2(.075, .055), -.2) + .30 * oval(u + k * .8, uKay + vec2(-.58, -.16), vec2(.055, .038), .0) + .25 * oval(u + k * .7, uKay + vec2(.70, .86), vec2(.09, .05), .3);
   return c + vec3(.86, .93, .97) * a * .8;
@@ -174,15 +137,24 @@ vec3 zemin(vec2 u) {
 void main() {
   vec2 u = (2. * gl_FragCoord.xy - uBoy) / min(uBoy.x, uBoy.y); vec3 c = zemin(u);
   vec2 q = (u - uKay) / uOlcek; vec3 o = vec3(0., .02, 4.6), d = normalize(vec3(q * 1.02, -4.2));
-  float t = 2.9, m = 1e3; bool vur = false; vec3 p;
-  for (int i = uSifir; i < 88; i++) { p = o + d * t; float h = harita(p); m = min(m, h / t); if (h < .0011) { vur = true; break; } t += h * ADIM; if (t > 6.6) break; }
+  // Yalnız şekli saran kürenin içi taranır; ekranın geri kalanı bedavaya gelir
+  float k = dot(o, d), s = k * k - dot(o, o) + 1.82, t = 9., son = 0., m = 1e3; bool vur = false; vec3 p;
+  if (s > 0.) { s = sqrt(s); t = -k - s; son = -k + s; }
+  float adim = uA == uB ? .88 : .62, ince = max(uA, uB) > 2 ? .007 : .0022;
+  for (int i = uSifir; i < 72 && t < son; i++) { p = o + d * t; float h = harita(p); m = min(m, h / t); if (h < .0011) { vur = true; break; } t += h * adim; }
   if (vur) {
-    vec3 n = normal(p, .0022), r = reflect(d, n); float f = pow(1. - max(dot(-d, n), 0.), 4.);
-    float g = 1.; { float s = .03; for (int i = uSifir; i < 4; i++) { g = min(g, .25 + 5. * harita(p + r * s) / (s * 5.)); s *= 2.1; } g = clamp(g, 0., 1.); }
+    // İlk dört örnek yüzeyin yönünü, son dördü yansıma yolundaki gölgeyi verir
+    vec3 n = vec3(0.), r = n, x; float g = 1., s = .03;
+    for (int i = uSifir; i < 8; i++) {
+      if (i == 4) { n = normalize(n); r = reflect(d, n); }
+      vec3 k = .5773 * (2. * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.);
+      x = i < 4 ? p + k * ince : p + r * s; float h = harita(x);
+      if (i < 4) n += k * h; else { g = min(g, .25 + h / s); s *= 2.1; }
+    }
+    g = clamp(g, 0., 1.); float f = pow(1. - max(dot(-d, n), 0.), 4.);
     vec3 y = studyo(normalize(r + .05 * sin(p.yzx * 11.)));
     c = y * mix(vec3(.80, .87, .92), vec3(1.), f) * mix(.12, 1., g);
-    c += vec3(.20, .26, .31) * f * .7;
-    c = mix(c, vec3(.010, .014, .018), smoothstep(-1.02, -1.5, p.y) * .85);
+    c += mix(vec3(.20, .26, .31), uRenk * .34, .5) * f * .7;
   }
   else c = mix(vec3(.10, .135, .165), c, clamp(m * min(uBoy.x, uBoy.y) * uOlcek * 2.06, 0., 1.));
   c = c / (1. + c * .28); c = pow(c, vec3(.4545)); c = mix(c, smoothstep(0., 1., c), .45);
@@ -195,90 +167,93 @@ const SORULAR = [
   { id: "kimsin", soru: "Kimsin?", sekil: 0, yanit: ["Ben Kerim. Bilgisayar Programcılığı öğrencisiyim, web uygulamaları geliştiriyorum.", "Bana aşağıdaki soruları sorabilirsin."], bag: [["GitHub", "https://github.com/SKAVC"]] },
   { id: "ne-yaptin", soru: "Ne Yaptın?", sekil: 1, yanit: ["Öğrenciyi, danışmanı ve bölüm yönetimini tek yerde buluşturan bir öğrenci portalı yaptım. İçindeki beş yazılım ajanı bölümün verisini izliyor ve yetkili kişiye öneri yazıyor."],
     bag: [["Siteyi Gez", "https://skavc.github.io/ogrenci-portali-tanitim/gez/"], ["Projeyi Tanı", "https://skavc.github.io/ogrenci-portali-tanitim/"]] },
-  { id: "neyle", soru: "Neyle Çalışıyorsun?", sekil: 2, yanit: ["Sunucuda Python, FastAPI ve SQLite. Arayüzde JavaScript ve Tailwind CSS. Yapay zekâda Ollama ile kendi bilgisayarımda çalışan Qwen modeli."] },
-  { id: "nelere", soru: "Nelere Dikkat Ediyorsun?", sekil: 3, yanit: ["Portalda öğrencinin sorusu dışarı gönderilmiyor, başvuru yazışmaları ve kararlar şifreli saklanıyor. Ajanlar karar vermiyor, kararı yetkili kişi veriyor.", "Portalın 1121 otomatik testi var."] },
+  { id: "neyle", soru: "Neyle Çalışıyorsun?", sekil: 3, diller: true, yanit: ["Sunucuda Python, FastAPI ve SQLite. Arayüzde HTML, CSS, JavaScript ve Tailwind. Yapay zekâda Ollama ile kendi bilgisayarımda çalışan Qwen modeli."] },
+  { id: "nelere", soru: "Nelere Dikkat Ediyorsun?", sekil: 2, yanit: ["Portalda öğrencinin sorusu dışarı gönderilmiyor, başvuru yazışmaları ve kararlar şifreli saklanıyor. Ajanlar karar vermiyor, kararı yetkili kişi veriyor.", "Portalın 1121 otomatik testi var."] },
 ];
+// Şekiller: 0 </>, 1 damlalar, 2 kilit, 3 ve sonrası logolar. Renk, metale vuran yan ışığın rengidir.
+const NOTR = [.80, .89, .96], DILLER = [["Python", [.20, .52, 1]], ["JavaScript", [1, .80, .08]], ["HTML", [1, .30, .09]], ["CSS", [.52, .25, 1]], ["SQLite", [.10, .62, .95]]];
 const $ = s => document.querySelector(s), SAKIN = matchMedia("(prefers-reduced-motion: reduce)").matches, dugmeler = [];
-// Ad: her harfin genişliği imlece yaklaştıkça açılır
-$("#ad").append(...[..."Kerim AVCI"].map(h => Object.assign(document.createElement("span"), { textContent: h === " " ? "\u00a0" : h, ariaHidden: "true" })));
-const harfler = [...$("#ad").children];
 SORULAR.forEach((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.soru; b.onclick = () => { history.replaceState(null, "", "#" + s.id); sor(i); }; dugmeler.push(b); $("#sorular").append(b); });
-let secili = -1;
+let secili = -1, sira = 0;
 function sor(i) {
   if (i === secili) return;
   secili = i; const s = SORULAR[i];
   const ic = s.yanit.map(t => Object.assign(document.createElement("p"), { textContent: t }));
   if (s.bag) { const d = document.createElement("div"); d.className = "bag"; d.append(...s.bag.map(([t, u]) => Object.assign(document.createElement("a"), { textContent: t, href: u }))); ic.push(d); }
+  clearInterval(sira);
+  if (s.diller) {
+    const k = document.createElement("div"); k.className = "diller"; let su = 0;
+    const sec = j => { su = j; [...k.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === j))); metal?.donus(3 + j); };
+    k.append(...DILLER.map(([ad], j) => Object.assign(document.createElement("button"), { type: "button", textContent: ad, onclick: () => { clearInterval(sira); sec(j); } })));
+    ic.push(k); sec(0); if (!SAKIN) sira = setInterval(() => sec((su + 1) % DILLER.length), 2800);
+  }
   $("#yanit").replaceChildren(...ic); dugmeler.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
-  metal?.donus(s.sekil);
+  if (!s.diller) metal?.donus(s.sekil);
 }
 const adresten = () => Math.max(0, SORULAR.findIndex(s => "#" + s.id === location.hash));
 
 function metalKur() {
   const c = $("#metal"), gl = c.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: /[?&]cek/.test(location.search) });
   if (!gl) return null;
-  // Her şekil ve her geçiş ayrı, küçük bir programdır; ekran kartı bunları sayfayı bekletmeden arkada hazırlar
-  const SEKIL = ["bust", "damlalar", "kod", "kilit"], paralel = gl.getExtension("KHR_parallel_shader_compile"), P = {};
-  const kur = (tur, k) => { const s = gl.createShader(tur); gl.shaderSource(s, "#version 300 es\n" + k); gl.compileShader(s); return s; };
-  const kose = kur(gl.VERTEX_SHADER, "void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}");
-  function program(a, b) {
-    if (a > b) [a, b] = [b, a];
-    const ad = a + "-" + b; if (P[ad]) return P[ad];
-    const pr = gl.createProgram(), f = kur(gl.FRAGMENT_SHADER, `#define S${a}\n${a === b ? "#define ADIM .86" : `#define S${b}\n#define GECIS\n#define ADIM .62\n#define SB ${SEKIL[b]}`}\n#define SA ${SEKIL[a]}\n` + $("#golge").textContent.replace(/\/\/.*$/gm, ""));
-    gl.attachShader(pr, kose); gl.attachShader(pr, f); gl.linkProgram(pr);
-    return P[ad] = { pr, f, u: null, hazir: false, bozuk: false };
+  // Tek program: ekran kartı bir kez hazırlar, geçişlerde beklenmez
+  const paralel = gl.getExtension("KHR_parallel_shader_compile"), pr = gl.createProgram(), U = {}; let hazir = false, bozuk = false, logolar = false;
+  for (const [tur, k] of [[gl.VERTEX_SHADER, "void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, $("#golge").textContent.replace(/\/\/.*$/gm, "")]]) { const s = gl.createShader(tur); gl.shaderSource(s, "#version 300 es\n" + k); gl.compileShader(s); gl.attachShader(pr, s); }
+  gl.linkProgram(pr);
+  function hazirMi(bekle) {
+    if (hazir || bozuk) return hazir;
+    if (!bekle && paralel && !gl.getProgramParameter(pr, paralel.COMPLETION_STATUS_KHR)) return false;
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { bozuk = true; console.warn(gl.getProgramInfoLog(pr), gl.getAttachedShaders(pr).map(s => gl.getShaderInfoLog(s)).join()); c.hidden = true; $("#yedek").hidden = false; return false; }
+    gl.useProgram(pr); for (const k of ["uBoy", "uZaman", "uGecis", "uBak", "uKay", "uOlcek", "uDalga", "uSifir", "uA", "uB", "uLogo", "uRenk", "uParalaks"]) U[k] = gl.getUniformLocation(pr, k);
+    c.style.opacity = 1; return hazir = true;
   }
-  function hazirMi(p, bekle) {
-    if (p.hazir || p.bozuk) return p.hazir;
-    if (!bekle && paralel && !gl.getProgramParameter(p.pr, paralel.COMPLETION_STATUS_KHR)) return false;
-    if (!gl.getProgramParameter(p.pr, gl.LINK_STATUS)) { p.bozuk = true; console.warn(gl.getProgramInfoLog(p.pr), gl.getShaderInfoLog(p.f)); return false; }
-    p.u = Object.fromEntries(["uBoy", "uZaman", "uGecis", "uBak", "uKay", "uOlcek", "uDalga", "uSifir"].map(k => [k, gl.getUniformLocation(p.pr, k)]));
-    return p.hazir = true;
-  }
-  const D = { a: 0, b: 0, g: 1, t: 0, bak: [-.35, .06], hedef: [-.35, .06], dalga: [0, 0, 0, 0], kalite: Math.min(devicePixelRatio || 1, 1.5), kay: [0, 0], olcek: 1, sonHareket: -9 };
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.R16F, 160, 160, DILLER.length);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v);
+  const yukle = fetch("logo.bin").then(r => r.arrayBuffer()).then(b => { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 0, 160, 160, DILLER.length, gl.RED, gl.HALF_FLOAT, new Uint16Array(b)); logolar = true; if (SAKIN) ciz(true); });
+  const D = { a: 0, b: 0, g: 1, t: 0, bak: [-.35, .06], hedef: [-.35, .06], dalga: [0, 0, 0, 0], kalite: Math.min(devicePixelRatio || 1, 1.5), kay: [0, 0], olcek: 1, sonHareket: -9, sonraki: null, paralaks: null }, rengi = k => k > 2 ? DILLER[k - 3][1] : NOTR;
   function boyutla() {
     const dik = innerWidth <= 760 || innerWidth <= innerHeight, en = Math.min(innerWidth, innerHeight), r = innerWidth / en, y = innerHeight / en;
     c.width = Math.round(innerWidth * D.kalite); c.height = Math.round(innerHeight * D.kalite); gl.viewport(0, 0, c.width, c.height);
-    D.kay = dik ? [0, y * .25] : [r * .40, -.02]; D.olcek = dik ? Math.min(.98, y * .46) : .98; D.boy = dik ? [1, .74, .84, .86] : [1, .88, 1, 1];
+    D.kay = dik ? [0, y * .25] : [r * .40, -.02]; D.olcek = dik ? Math.min(.98, y * .46) : .98; D.boy = dik ? [.84, .74, .86, .80] : [.94, .88, 1, .86];
   }
   function ciz(bekle) {
-    const gecis = D.g > 0 && D.g < 1, p = program(D.g < 1 ? D.a : D.b, D.g > 0 ? D.b : D.a);
-    if (!hazirMi(p, bekle)) return false;
-    const U = p.u, e = D.g * D.g * (3 - 2 * D.g); gl.useProgram(p.pr);
-    gl.uniform2f(U.uBoy, c.width, c.height); gl.uniform1f(U.uZaman, D.t); gl.uniform1f(U.uGecis, gecis && D.a > D.b ? 1 - D.g : D.g); gl.uniform1i(U.uSifir, 0);
-    gl.uniform2f(U.uBak, ...D.bak); gl.uniform2f(U.uKay, ...D.kay); gl.uniform1f(U.uOlcek, D.olcek * (D.boy[D.a] * (1 - e) + D.boy[D.b] * e)); gl.uniform4f(U.uDalga, ...D.dalga); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!hazirMi(bekle)) return false;
+    const a = D.g < 1 ? D.a : D.b, b = D.g > 0 ? D.b : D.a, e = D.g * D.g * (3 - 2 * D.g), boy = k => D.boy[Math.min(k, 3)], ra = rengi(D.a), rb = rengi(D.b);
+    gl.uniform2f(U.uBoy, c.width, c.height); gl.uniform1f(U.uZaman, D.t); gl.uniform1f(U.uGecis, D.g); gl.uniform1i(U.uSifir, 0); gl.uniform1i(U.uA, a); gl.uniform1i(U.uB, b);
+    gl.uniform3f(U.uRenk, ...ra.map((v, i) => v + (rb[i] - v) * e)); gl.uniform2f(U.uParalaks, ...(D.paralaks || D.bak));
+    gl.uniform2f(U.uBak, ...D.bak); gl.uniform2f(U.uKay, ...D.kay); gl.uniform1f(U.uOlcek, D.olcek * (boy(D.a) * (1 - e) + boy(D.b) * e)); gl.uniform4f(U.uDalga, ...D.dalga); gl.drawArrays(gl.TRIANGLES, 0, 3);
     return true;
   }
-  // İmlecin sahnedeki yeri: baş oraya döner, tıklanan yerde metal dalgalanır
+  // İmlecin sahnedeki yeri: şekil oraya döner, tıklanan yerde metal dalgalanır
   const yer = e => { const en = Math.min(innerWidth, innerHeight); return [(2 * e.clientX - innerWidth) / en - D.kay[0], (innerHeight - 2 * e.clientY) / en - D.kay[1]]; };
   addEventListener("pointermove", e => {
     const [x, y] = yer(e); D.hedef = [Math.max(-.85, Math.min(.85, x * .55)), Math.max(-.32, Math.min(.38, y * .30 - .05))]; D.sonHareket = D.t;
-    harfler.forEach(h => { const k = h.getBoundingClientRect(), u = Math.hypot(e.clientX - k.left - k.width / 2, e.clientY - k.top - k.height / 2); h.style.setProperty("--en", (50 * Math.max(0, 1 - u / 260)).toFixed(1)); });
     if (SAKIN) { D.bak = [...D.hedef]; ciz(true); }
   });
   c.addEventListener("pointerdown", e => { const [x, y] = yer(e); D.dalga = [x / D.olcek, y / D.olcek, .4, 1]; });
-  let once = 0, yavas = 0, hizli = 0, ilk = true;
+  let once = 0, yavas = 0, hizli = 0;
   function kare(z) {
     const gercek = z - once, dt = Math.min(.05, gercek / 1000); once = z; D.t += dt;
     if (D.t - D.sonHareket > 3) D.hedef = [-.35 + .38 * Math.sin(D.t * .45), .04 + .07 * Math.sin(D.t * .7)];   // dokunulmayınca kendi etrafına bakınır
     D.bak = D.bak.map((v, i) => v + (D.hedef[i] - v) * (1 - Math.exp(-dt * 5)));
-    // Geçiş, iki şeklin ve aradaki geçişin programları hazır olunca başlar
-    if (D.g < 1 && (D.g > 0 || (hazirMi(program(D.a, D.b)) && hazirMi(program(D.b, D.b))))) D.g = Math.min(1, D.g + dt / 1.25);
-    if (ilk && D.t > .6) { ilk = false; [1, 2, 3].forEach(k => { program(k, k); program(0, k); }); }
-    else if (!ilk && D.g === 1 && D.b) [1, 2, 3].forEach(k => program(D.b, k));
+    // Yeni soru geçiş sürerken gelirse şekil sıçramaz: süren geçiş hızlanıp biter, sonra yenisi başlar
+    if (D.g < 1 && hazir && (logolar || Math.max(D.a, D.b) < 3)) D.g = Math.min(1, D.g + dt / (D.sonraki === null ? 1 : .35));
+    if (D.g === 1 && D.sonraki !== null) { D.a = D.b; D.b = D.sonraki; D.sonraki = null; D.g = D.a === D.b ? 1 : 0; }
     if (D.dalga[3] > 0) D.dalga[3] = Math.max(0, D.dalga[3] - dt / 1.6);
     // Bilgisayar yetişemiyorsa çözünürlük düşer
-    if (gercek > 30 && gercek < 400) yavas++; else hizli++;
+    if (gercek > 21 && gercek < 400) yavas++; else hizli++;
     if (yavas + hizli > 40) { if (yavas > 22 && D.kalite > .5) { D.kalite = Math.max(.5, D.kalite * .8); boyutla(); } yavas = hizli = 0; }
     ciz(); requestAnimationFrame(kare);
   }
   boyutla(); addEventListener("resize", () => { boyutla(); ciz(SAKIN); });
   c.addEventListener("webglcontextlost", () => { c.hidden = true; $("#yedek").hidden = false; });
-  return { D, ciz, boyutla, basla() { if (SAKIN || /[?&]cek/.test(location.search)) ciz(true); else requestAnimationFrame(z => { once = z; kare(z); }); },
-    donus(s) { if (s === D.b) return; D.a = D.g < .5 ? D.a : D.b; D.b = s; D.g = SAKIN ? 1 : 0; if (D.a === D.b) D.g = 1; if (SAKIN) ciz(true); } };
+  return { D, ciz, boyutla, yukle, basla() { if (SAKIN || /[?&]cek/.test(location.search)) ciz(true); else requestAnimationFrame(z => { once = z; kare(z); }); },
+    donus(s) {
+      if (SAKIN) { D.a = D.b = s; D.g = 1; ciz(true); } else if (D.g > 0 && D.g < 1) D.sonraki = s;
+      else if (D.g === 0) { D.b = s; if (D.a === s) D.g = 1; } else if (s !== D.b) { D.a = D.b; D.b = s; D.g = 0; }
+    } };
 }
 const metal = metalKur();
-if (metal) { const i = adresten(); metal.D.a = metal.D.b = SORULAR[i].sekil; metal.D.g = 1; metal.basla(); } else { $("#metal").hidden = true; $("#yedek").hidden = false; }
+if (metal) { const i = adresten(); metal.D.a = metal.D.b = SORULAR[i].diller ? 0 : SORULAR[i].sekil; metal.D.g = 1; metal.basla(); } else { $("#metal").hidden = true; $("#yedek").hidden = false; }
 sor(adresten()); addEventListener("hashchange", () => sor(adresten()));
 </script>
 </body>

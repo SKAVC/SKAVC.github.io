@@ -1,3 +1,4 @@
-© 2026 Kerim AVCI. Tüm hakları saklıdır.
+© 2026 KERIM AVCI. Tüm hakları saklıdır.
 Bu sayfadaki metin, tasarım ve kod izinsiz kopyalanamaz, çoğaltılamaz ve yayımlanamaz.
-Anybody ve Onest yazı tipleri SIL Open Font License 1.1 ile kullanılmıştır (yazi klasörü).
+Urbanist ve Onest yazı tipleri SIL Open Font License 1.1 ile kullanılmıştır (yazi klasörü).
+Python, JavaScript, HTML5, CSS ve SQLite logolarının çizimleri Simple Icons'tan (CC0) alınmıştır; logolar ve adlar sahiplerinin markasıdır, yalnız kullanılan dilleri göstermek için yer alır.
