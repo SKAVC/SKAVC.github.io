@@ -5,44 +5,57 @@ const $ = (s, k = document) => k.querySelector(s), kok = document.documentElemen
 const bolum = $("#projeler"), vitrin = $("#vitrin"), yuva = $("#yuva"), ray = $("#ray"), satir = [...document.querySelectorAll("#liste li")], N = satir.length, kimlik = satir.map(l => $("a", l).hash.slice(1)), adi = satir.map(l => $("h3", l).textContent);
 kok.style.setProperty("--kac", N); let onde = 0;
 const olcer = document.createElement("canvas").getContext("2d"), detayi = i => document.getElementById("d-" + kimlik[i]);
-// Bütün adlar tek boyda durur: en uzun sözcük sütuna sığacak kadar
-function punto() { kok.style.removeProperty("--punto"); olcer.font = "100px Anton, Impact, sans-serif"; const b = $("h3", satir[0]), en = Math.max(...adi.flatMap(a => a.split(/\s+/)).map(s => olcer.measureText(s).width + s.length * 4)), css = parseFloat(getComputedStyle(b).fontSize), sig = $("#liste").clientWidth / en * 100; if (sig < css) kok.style.setProperty("--punto", sig.toFixed(1) + "px"); }
+// Bütün adlar tek boyda durur. Geniş ekranda en uzun ad, dar ekranda en uzun sözcük satıra sığacak kadar
+function punto() { kok.style.removeProperty("--punto"); olcer.font = "100px Anton, Impact, sans-serif"; const b = $("h3", satir[0]), en = Math.max(...adi.flatMap(a => dar.matches ? a.split(/\s+/) : [a]).map(s => olcer.measureText(s).width + s.length * 4)), css = parseFloat(getComputedStyle(b).fontSize), sig = $("#liste").clientWidth / en * 100; if (sig < css) kok.style.setProperty("--punto", sig.toFixed(1) + "px"); }
 // Bir adın ekranda nereden bölündüğü
 function bol(b) { const t = b.firstChild, r = document.createRange(), l = []; for (const s of t.data.matchAll(/\S+/g)) { r.setStart(t, s.index); r.setEnd(t, s.index + s[0].length); const k = r.getBoundingClientRect(), o = l.at(-1); if (o && Math.abs(o.y - k.top) < k.height * .4) o.s += " " + s[0]; else l.push({ s: s[0], y: k.top, x: k.left }); } return l; }
-const kaydir_ = () => { const y = scrollY; return { y, ust: Math.max(yerler.bolum - y, 0) + Math.min(yerler.bolum + yerler.boy - yerler.vitrin - y, 0), s: Math.max(0, Math.min(1, y / Math.max(1, yerler.bolum))) }; };
+const kaydir_ = () => { const y = scrollY; return { y, ust: yerler.bolum - y, s: Math.max(0, Math.min(1, y / Math.max(1, yerler.bolum))) }; };
 let yerler = {}, kilit = 0;   // kilit: detay açıkken sayfa kaymaz, konum bir kez okunur
 function olc(once) {
   if (once) { if (kilit === 1) return once; if (kilit) kilit = 1; const k = kaydir_(); return { ...once, ...k, giris: { ...once.giris, y: -k.y } }; }
-  punto(); yerler = { bolum: bolum.offsetTop, boy: bolum.offsetHeight, vitrin: vitrin.offsetHeight }; const k = kaydir_(), d = dar.matches, v = vitrin.getBoundingClientRect(), y = yuva.getBoundingClientRect(), b = $("h3", satir[0]), pt = parseFloat(getComputedStyle(b).fontSize); olcer.font = "100px Anton, Impact, sans-serif"; const cizgi = olcer.measureText("H").fontBoundingBoxAscent / 100 * pt;
-  const l = satir.map(s => bol($("h3", s))), oran = d ? .82 : 16 / 9, en = Math.min(y.width * (d ? .87 : .93), y.height * (d ? .84 : .74) * oran), boy = en / oran, bos = y.height - boy;
-  return { ...k, giris: { y: -k.y, boy: $("#giris").offsetHeight, alt: $(".giris-alt").offsetTop, satirlar: innerWidth < innerHeight ? ["Kerim", "AVCI"] : ["Kerim AVCI"] }, adlar: l.map(a => ({ satirlar: a.map(x => x.s), oran: +(a[1] ? (a[1].y - a[0].y) / pt : 1.18).toFixed(3) })), ad: { punto: pt, yerler: l.map(a => [a[0].x - v.left, a[0].y - v.top + cizgi]) }, yuva: { x: y.left - v.left + (d ? (y.width - en) / 2 : (y.width - en) * .72), y: y.top - v.top + bos * (d ? .74 : .70), en, boy } };
+  punto(); yerler = { bolum: bolum.offsetTop }; const k = kaydir_(), d = dar.matches, v = vitrin.getBoundingClientRect(), y = yuva.getBoundingClientRect(), b = $("h3", satir[0]), pt = parseFloat(getComputedStyle(b).fontSize); olcer.font = "100px Anton, Impact, sans-serif"; const cizgi = olcer.measureText("H").fontBoundingBoxAscent / 100 * pt;
+  const l = satir.map(s => bol($("h3", s))), oran = d ? Math.min(.82, Math.max(.63, y.width * .82 / (y.height * .93))) : 16 / 9, en = Math.min(y.width * (N < 2 ? 1 : d ? .82 : y.width < innerWidth * .7 ? .74 : .60), y.height * .93 * oran), boy = en / oran;
+  return { ...k, giris: { y: -k.y, boy: $("#giris").offsetHeight, alt: $(".giris-alt").offsetTop, satirlar: innerWidth < innerHeight ? ["Kerim", "AVCI"] : ["Kerim AVCI"] }, adlar: l.map(a => ({ satirlar: a.map(x => x.s), oran: +(a[1] ? (a[1].y - a[0].y) / pt : 1.18).toFixed(3) })), ad: { punto: pt, yerler: l.map(a => [a[0].x - v.left, a[0].y - v.top + cizgi]) }, yuva: { x: y.left - v.left, y: y.top - v.top + (y.height - boy) * .5, en, boy } };
 }
-const projeler = () => satir.map((l, i) => { const d = dar.matches, y = sayi(l.dataset.yer).map(v => v / 100), g = l.dataset.logo?.split(" "), k = d ? 4 : 1, h = $("[data-yer]", detayi(i)); return { ad: d ? l.dataset.dar : l.dataset.genis, kay: sayi(l.dataset.kay), zum: zumu(sayi(l.dataset.kay)), golge: +l.dataset.golge, yer: d ? y.slice(2) : y.slice(0, 2), yerAc: sayi(d && h.dataset.yerDar || h.dataset.yer).map(v => v / 100), logo: g && { ad: g[0], x: +g[k], y: +g[k + 1], en: +g[k + 2] } }; });
-satir.forEach((l, i) => { l.style.setProperty("--resim", `url(${l.dataset.genis}.webp)`); detayi(i).style.setProperty("--zum", 1 / zumu(sayi(l.dataset.kay))); });
+// Bir projenin görüntüleri: katmanlıysa (data-kay) gok, arka, orta, on; ekranlıysa (data-ekran) ad-1, ad-2...; değilse tek görüntü
+const katli = l => !!l.dataset.kay, kaySayi = l => katli(l) ? sayi(l.dataset.kay) : [0, 0, 0, 0], goruntu = (l, d) => l.dataset.ad + (d ? "-dar" : "");
+const projeler = () => satir.map((l, i) => { const d = dar.matches, a = goruntu(l, d), y = sayi(l.dataset.yer).map(v => v / 100), g = l.dataset.logo?.split(" "), k = d ? 4 : 1, h = $("[data-yer]", detayi(i)), z = l.dataset[d ? "gozDar" : "goz"], n = +l.dataset.ekran || 0; return { taban: katli(l) ? [a + "-gok"] : n ? Array.from({ length: n }, (_, j) => `${a}-${j + 1}`) : [a], kat: katli(l) ? a : null, kay: kaySayi(l), zum: zumu(kaySayi(l)), goz: z ? sayi(z) : null, yer: d ? y.slice(2) : y.slice(0, 2), yerAc: sayi(d && h.dataset.yerDar || h.dataset.yer).map(v => v / 100), logo: g && { ad: g[0], x: +g[k], y: +g[k + 1], en: +g[k + 2] } }; });
+satir.forEach((l, i) => { l.style.setProperty("--resim", `url(${l.dataset.ad}${l.dataset.ekran ? "-1" : ""}.webp)`); detayi(i).style.setProperty("--zum", 1 / zumu(kaySayi(l))); });
 const sh = dunya($("#sahne"), { olc, projeler }), canli = () => sh && !kok.matches(".metalsiz"); if (!sh) kok.classList.add("metalsiz");
 // Açıklama ve düğme, metal ad yerine oturunca gelir
 if (sh) sh.adOldu = i => satir.forEach((l, j) => l.classList.toggle("adli", j === i));
 
-// 2. Sayfa kaydıkça levhalar sırayla öne gelir. Durunca en yakını yerine oturur; ray, ok tuşları ve yana kaydırma aynı konumu değiştirir.
-const adim = () => (yerler.boy - yerler.vitrin) / Math.max(1, N - 1 + .3), konumu = i => yerler.bolum + i * adim(), git = (i, an) => scrollTo({ top: Math.round(konumu(i)), behavior: an || SAKIN ? "instant" : "smooth" });
-const rayDug = N > 1 ? adi.map((a, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = a; b.onclick = () => git(i); return b; }) : []; ray.append(...rayDug); ray.hidden = N < 2;
-function secim(i) { onde = i; if (kimlik[i] === "sandwith") (window.requestIdleCallback || setTimeout)(() => kapak?.yukle().catch(() => { })); satir.forEach((l, j) => l.classList.toggle("onde", j === i)); rayDug.forEach((b, j) => { if (j === i) { b.setAttribute("aria-current", "true"); ray.scrollTo({ left: b.offsetLeft - (ray.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); } else b.removeAttribute("aria-current"); }); }
-secim(0); let durunca = 0;
-function kaydi() { if (!sh || !yerler.boy || kok.matches(".detayda")) return; const h = Math.max(0, Math.min(N - 1, (scrollY - yerler.bolum) / adim())), i = Math.round(h), f = h - Math.floor(h), y = Math.max(0, Math.min(1, (f - .22) / .56)); sh.git(Math.floor(h) + y * y * (3 - 2 * y)); if (i !== onde) secim(i); clearTimeout(durunca); durunca = setTimeout(() => { if (!kok.matches(".detayda")) sh.git(i); }, 160); }
-addEventListener("scroll", kaydi, { passive: true }); dar.addEventListener("change", () => sh?.yenile());
-ray.addEventListener("keydown", e => { const y = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!y) return; e.preventDefault(); const i = Math.max(0, Math.min(N - 1, onde + y)); git(i); rayDug[i].focus({ preventScroll: true }); });
+// 2. Projeler tek ekranda durur: öndeki levha büyük, sıradakiler sağında. Yandakine basmak, oklar, alttaki adlar, yön tuşları ve sürüklemek aynı konumu değiştirir.
+let konum = 0; const mod = p => ((p % N) + N) % N, bolume = an => scrollTo({ top: yerler.bolum ?? bolum.offsetTop, behavior: an || SAKIN ? "instant" : "smooth" });
+const rayDug = N > 1 ? adi.map((a, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = a; b.onclick = () => git(i); return b; }) : []; ray.append(...rayDug); $(".kumanda").hidden = N < 2;
+function secim(i) { onde = i; if (kimlik[i] === "sandwith") (window.requestIdleCallback || setTimeout)(() => kapakYukle()); satir.forEach((l, j) => l.classList.toggle("onde", j === i)); rayDug.forEach((b, j) => { if (j === i) { b.setAttribute("aria-current", "true"); ray.scrollTo({ left: b.offsetLeft - (ray.clientWidth - b.offsetWidth) / 2, behavior: SAKIN ? "instant" : "smooth" }); } else b.removeAttribute("aria-current"); }); }
+// Yeni konuma kısa yoldan gidilir: son projeden sonra yine ilki gelir
+function kon(p, an) { konum = p; if (mod(p) !== onde) secim(mod(p)); sh?.git(p, an); }
+const git = (i, an) => { let f = mod(i - konum); if (f > N / 2) f -= N; kon(konum + f, an); }, cevir = y => kon(Math.round(konum) + y);
+secim(0); $(".kumanda .geriye").onclick = () => cevir(-1); $(".kumanda .ileri").onclick = () => cevir(1); dar.addEventListener("change", () => sh?.yenile());
+const gorunuyor = () => Math.abs(scrollY - yerler.bolum) < innerHeight * .45;
+document.addEventListener("keydown", e => { const y = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!y || N < 2 || acik() || !gorunuyor() || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); cevir(y); if (ray.contains(document.activeElement)) rayDug[onde].focus({ preventScroll: true }); });
 if (sh) {
-  let bas = null; const bosluk = e => !e.target.closest("a, button, .ray");
-  vitrin.addEventListener("pointermove", e => { if (e.pointerType === "mouse") vitrin.style.cursor = bosluk(e) && sh.neresi(e.clientX, e.clientY) >= 0 ? "pointer" : ""; }, { passive: true });
-  vitrin.addEventListener("pointerdown", e => { bas = bosluk(e) && !e.button ? [e.clientX, e.clientY, scrollY] : null; }); addEventListener("pointercancel", () => { bas = null; });
-  // Arkadaki levhaya basınca öne gelir. Öndekini fare açar; parmakla yalnız "Projeyi Aç" düğmesi açar, böylece sayfayı kaydırmak isterken proje açılmaz.
-  vitrin.addEventListener("pointerup", e => { if (!bas) return; const x = e.clientX - bas[0], y = Math.abs(e.clientY - bas[1]), oynadi = Math.abs(scrollY - bas[2]) > 4; bas = null; if (Math.abs(x) > 40 && Math.abs(x) > y * 1.3) return git(Math.max(0, Math.min(N - 1, onde + (x < 0 ? 1 : -1)))); if (oynadi || Math.abs(x) > 10 || y > 10) return; const i = sh.neresi(e.clientX, e.clientY); if (i < 0) return; if (i !== onde) git(i); else if (e.pointerType === "mouse") $("a", satir[i]).click(); else { const d = $("a", satir[i]); d.classList.remove("cagir"); void d.offsetWidth; d.classList.add("cagir"); } });
+  let tut = null, sonKayma = 0; const bosluk = e => !e.target.closest("a, button, .ray"), ustu = i => { sh.ustte(i); vitrin.style.cursor = i >= 0 ? "pointer" : ""; }; addEventListener("scroll", () => { sonKayma = performance.now(); }, { passive: true });
+  vitrin.addEventListener("pointerdown", e => { if (e.button || !bosluk(e)) return; const i = sh.neresi(e.clientX, e.clientY); tut = { id: e.pointerId, x: e.clientX, y: e.clientY, z: performance.now(), p: sh.D.p, i, son: e.clientX, sonZ: e.timeStamp, hiz: 0, surdu: false, kayiyordu: performance.now() - sonKayma < 180, sy: scrollY }; if (i >= 0) sh.basildi(i); });
+  vitrin.addEventListener("pointermove", e => {
+    if (!tut || e.pointerId !== tut.id) { if (e.pointerType === "mouse") ustu(bosluk(e) ? sh.neresi(e.clientX, e.clientY) : -1); return; }
+    const x = e.clientX - tut.x; if (!tut.surdu) { if (Math.abs(x) < 8 || N < 2 || Math.abs(x) < Math.abs(e.clientY - tut.y)) return; tut.surdu = true; sh.basildi(-1); ustu(-1); vitrin.setPointerCapture(e.pointerId); vitrin.classList.add("tutuldu"); }
+    const z = Math.max(1, e.timeStamp - tut.sonZ) / 1000, adim = innerWidth * (dar.matches ? .72 : .5); tut.hiz = tut.hiz * .6 - (e.clientX - tut.son) / adim / z * .4; tut.son = e.clientX; tut.sonZ = e.timeStamp; const p = tut.p - x / adim; if (mod(Math.round(p)) !== onde) secim(mod(Math.round(p))); sh.sur(p); });
+  vitrin.addEventListener("pointerleave", () => { if (!tut) ustu(-1); });
+  const birak = (e, iptal) => { if (!tut || e.pointerId !== tut.id) return; const t = tut; tut = null; sh.basildi(-1); vitrin.classList.remove("tutuldu");
+    if (t.surdu) { const p = Math.round(t.p), f = sh.D.hedef - p + Math.max(-.5, Math.min(.5, t.hiz * .12)); return kon(iptal || Math.abs(f) < .18 ? p : p + Math.sign(f)); }
+    if (iptal || t.i < 0 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Math.abs(scrollY - t.sy) > 4 || t.kayiyordu || sh.neresi(e.clientX, e.clientY) !== t.i) return;
+    // Yandaki levha öne gelir. Öndekini fare açar; parmakla yalnız "Projeyi Aç" düğmesi açar, böylece sayfayı kaydırmak isterken proje açılmaz.
+    if (t.i !== onde) return git(t.i); const a = $("a", satir[t.i]); if (e.pointerType === "mouse") a.click(); else { a.classList.remove("cagir"); void a.offsetWidth; a.classList.add("cagir"); } };
+  addEventListener("pointerup", e => birak(e, false)); addEventListener("pointercancel", e => birak(e, true));
+  let yanal = 0, yanalZ = 0; vitrin.addEventListener("wheel", e => { if (N < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const z = performance.now(); if (z - yanalZ > 220) yanal = 0; yanalZ = z; yanal += e.deltaX; if (Math.abs(yanal) > 70) { cevir(Math.sign(yanal)); yanal = -1e4 * Math.sign(yanal); } }, { passive: false });
 }
 
 // 3. Detaylar: öndeki levha uçup sayfadaki yerine oturur, içerik ardından gelir; dönerken aynı yoldan geri gider. Adres #proje-adı olunca açılır, geri tuşu kapatır.
 const kutu = id => id && document.getElementById("d-" + id), acik = () => $("dialog[open]"), ev = "#projeler"; let ictenAcildi = false;
 const hedefi = k => { const e = $("[data-yer]", k), r = e.getBoundingClientRect(); return { x: r.left, y: r.top, en: r.width, boy: r.height, kose: parseFloat(getComputedStyle(e).borderRadius) || 0 }; };
-document.querySelectorAll(".siradaki").forEach(a => { const i = (kimlik.indexOf(a.closest("dialog").id.slice(2)) + 1) % N; a.hash = kimlik[i]; const s = document.createElement("span"); s.textContent = "Sıradaki: "; a.append(s, adi[i]); a.hidden = N < 2; });
+document.querySelectorAll(".siradaki").forEach(a => { const i = (kimlik.indexOf(a.closest("dialog").id.slice(2)) + 1) % N; a.setAttribute("href", "#" + kimlik[i]); const s = document.createElement("span"); s.textContent = "Sıradaki: "; a.append(s, adi[i]); a.hidden = N < 2; });
 const kare_ = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 async function topla(k, sure) { k.classList.remove("icerik"); if (canli() && !SAKIN) { sh.kip(true); await kare_(); k.classList.remove("oturdu"); await sh.ac(false, hedefi(k), { sure, yarim: () => kok.classList.remove("detayda") }); } else sh?.kip(true); k.classList.remove("oturdu"); k.close(); kilit = 0; }
 // Adres değişince istek sıraya girer; süren uçuş yarıda bırakılıp olduğu yerden yeni yöne döner
@@ -51,20 +64,29 @@ async function yonlen(ilk) { if (mesgul) { istek = true; sh?.kes(); return; } me
 async function uygula(ilk) {
   const id = location.hash.slice(1), k = kutu(id), o = acik();
   if (k) {
-    if (k === o && k.matches(".oturdu")) return; const i = kimlik.indexOf(id), uzak = Math.abs(i - onde) > 1; if (o && o !== k) await topla(o, .5); if (istek) return;
-    if (sh) { await sh.ilk; if (ilk) await kare_(); } git(i, true); secim(i); sh?.git(i, uzak || ilk); kok.classList.add("detayda"); if (!k.open) { k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; } if (id === "sandwith") kapak?.yukle().catch(() => { }); document.title = `${adi[i]} | Kerim AVCI`;
-    if (canli() && !ilk && !SAKIN) { sh.kip(true); await sh.ac(true, hedefi(k), { sure: 1, yarim: () => k.classList.add("icerik") }); if (istek) return; } else if (sh) { sh.D.ac = sh.D.acik = 1; sh.kip(false); }
-    if (id === "sandwith") kapak?.basla(); k.classList.add("icerik", "oturdu"); await bek(120); if (!istek) sh?.kip(false);
-  } else { document.title = "Kerim AVCI"; if (o) await topla(o, .8); if (istek) return; kok.classList.remove("detayda"); if (o) $("a", satir[onde]).focus({ preventScroll: true }); }
+    if (k === o && k.matches(".oturdu")) return; const i = kimlik.indexOf(id), once = onde, sayfali = o && o !== k && canli() && !SAKIN && !ilk; if (o && o !== k && !sayfali) await topla(o, .5); if (istek) return;
+    if (sh) { await sh.ilk; if (ilk) await kare_(); } if (scrollY !== yerler.bolum) bolume(true); kok.classList.add("detayda"); sh?.ustte(-1);
+    if (sayfali) {   // açık projeden sıradakine: kapanıp açılmadan, yan yana iki sayfa gibi kayar
+      o.classList.remove("icerik"); await bek(120); sh.kip(true); const t0 = hedefi(o); await kare_(); resmiEsle(k, i); k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; const t1 = hedefi(k), a = kimlik.indexOf(o.id.slice(2)); const ucar = sh.sayfala(a, i, t0, t1, 1, () => k.classList.add("icerik")); await kare_(); o.classList.remove("oturdu"); o.close(); git(i, true); if (id === "sandwith") kapakYukle(); document.title = `${adi[i]} | Kerim AVCI`; await ucar;
+    } else {
+      git(i, ilk || i !== once); resmiEsle(k, i); if (!k.open) { k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; } if (id === "sandwith") kapakYukle(); document.title = `${adi[i]} | Kerim AVCI`;
+      if (canli() && !ilk && !SAKIN) { sh.kip(true); await sh.ac(true, hedefi(k), { sure: .85, yarim: () => k.classList.add("icerik") }); if (istek) return; } else if (sh) { sh.D.ac = sh.D.acik = 1; sh.kip(false); } }
+    if (id === "sandwith") kapak?.basla(); k.classList.add("icerik", "oturdu"); await bek(120); if (!istek) sh?.kip(false); sh?.sayfaBitti();
+  } else { document.title = "Kerim AVCI"; if (o) await topla(o, .7); if (istek) return; kok.classList.remove("detayda"); if (o) $("a", satir[onde]).focus({ preventScroll: true }); }
 }
+// Levhada o an hangi ekran varsa detay sayfası da onunla açılır
+let ekranNo = 0; function resmiEsle(k, i) { const r = $("picture[data-ekranli]", k); if (!r) return; ekranNo = canli() ? sh.ekran(i) : 0; const a = satir[i].dataset.ad; $("source", r).srcset = `${a}-dar-${ekranNo + 1}.webp`; $("img", r).src = `${a}-${ekranNo + 1}.webp`; }
 const kapat = () => { if (ictenAcildi) { ictenAcildi = false; history.back(); setTimeout(() => { if (kutu(location.hash.slice(1))) location.replace(ev); }, 400); } else location.replace(ev); };
-document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey) return; if (a.hash === ev) { e.preventDefault(); return git(0); } if (!kutu(a.hash.slice(1))) return; e.preventDefault(); if (kutu(location.hash.slice(1))) { history.replaceState(null, "", a.hash); yonlen(); } else { if (location.hash !== ev) history.replaceState(null, "", ev); ictenAcildi = true; history.pushState(null, "", a.hash); yonlen(); } });
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey) return; if (a.hash === ev) { e.preventDefault(); return bolume(); } if (!kutu(a.hash.slice(1))) return; e.preventDefault(); if (kutu(location.hash.slice(1))) { history.replaceState(null, "", a.hash); yonlen(); } else { if (location.hash !== ev) history.replaceState(null, "", ev); ictenAcildi = true; history.pushState(null, "", a.hash); yonlen(); } });
 document.querySelectorAll(".detay").forEach(k => { k.addEventListener("cancel", e => { e.preventDefault(); kapat(); }); $(".geri", k).onclick = kapat; });
 history.scrollRestoration = "manual"; addEventListener("popstate", () => yonlen()); if (kutu(location.hash.slice(1))) yonlen(true); else { let y = location.hash === ev ? bolum.offsetTop : 0; try { y = +sessionStorage.getItem("yer") || y; sessionStorage.removeItem("yer"); } catch { } if (y) (sh?.ilk || Promise.resolve()).then(() => scrollTo(0, y)); }
 
 // SandWith kapağı: öndekiler ve arkadakiler ayrı ayrı kayar, hiçbiri esnemez
-const afis = $("#d-sandwith"), afisYazi = [$(".afis-yazi h2"), $(".afis-alt")], kapak = kapakKur($("#afis"), { ad: () => dar.matches ? "sandwith-dar" : "sandwith", yer: () => dar.matches ? [.38, 1] : [.5, .5], kay: sayi(satir[kimlik.indexOf("sandwith")].dataset.kay), oynadi: n => { afisYazi.forEach(e => { e.style.transform = `translate3d(${(n[0] * 16).toFixed(2)}px, ${(n[1] * -10).toFixed(2)}px, 0)`; }); } });
-dar.addEventListener("change", () => { if (afis.open) kapak?.yukle(); });
+const afis = $("#d-sandwith"), afisYazi = [$(".afis-yazi h2"), $(".afis-alt")], swSatir = satir[kimlik.indexOf("sandwith")], kapak = swSatir && kapakKur($("#afis"), { ad: () => goruntu(swSatir, dar.matches), yer: () => dar.matches ? [.38, 1] : [.5, .5], kay: kaySayi(swSatir), goz: () => sayi(swSatir.dataset[dar.matches ? "gozDar" : "goz"]), karart: () => Math.min(1, afis.scrollTop / (innerHeight * .16)), oynadi: n => { afisYazi.forEach(e => { e.style.transform = `translate3d(${(n[0] * 16).toFixed(2)}px, ${(n[1] * -10).toFixed(2)}px, 0)`; }); } });
+// Tuval kapağı çizince altındaki yedek resim kalkar; büyük resim uçuş sırasında bir daha çözülmez
+function kapakYukle() { kapak?.yukle().then(() => { if (kapak.veri) afis.classList.add("cizili"); }).catch(() => { }); }
+if (SAKIN) afis.addEventListener("scroll", () => kapak?.ciz(), { passive: true });
+dar.addEventListener("change", () => { if (afis.open) kapakYukle(); });
 
 // Oyundan Kareler: yedi kare, içinden bakılan bir silindirin üstünde durur. Sürükleme, ok tuşları, yan kaydırma ve düğmeler aynı konumu değiştirir.
 const perde = kareleriKur($("#kareler"), afis);
@@ -92,7 +114,7 @@ const kucuk = matchMedia("(max-width: 760px)"), pencere = $("#pencere"), cerceve
 cerceve.addEventListener("load", () => { if (!cerceve.src) return; cerceve.dataset.hazir = "1"; const son = Date.now() + 8000, bak = () => { let r = null; try { r = cerceve.contentDocument.querySelector("#ekran img"); } catch { } if ((r && r.complete) || Date.now() > son) { pencere.classList.add("acik"); cerceve.focus(); } else setTimeout(bak, 80); }; bak(); });
 const gez = (a, adres) => { cerceve.hidden = false; if (cerceve.dataset.hazir) cerceve.contentWindow.location.replace(adres); else { cerceve.src = adres; $(".basla .dugme", pencere).textContent = "Açılıyor…"; } gorevler.forEach(g => g === a ? g.setAttribute("aria-current", "true") : g.removeAttribute("aria-current")); };
 gorevler.forEach(a => a.addEventListener("click", e => { if (kucuk.matches || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); gez(a, a.href); }));
-$(".basla", pencere).addEventListener("click", e => { if (kucuk.matches || e.ctrlKey || e.metaKey) return; e.preventDefault(); gez(gorevler[0], gorevler[0].href); });
+$(".basla", pencere).addEventListener("click", e => { if (kucuk.matches || e.ctrlKey || e.metaKey) return; e.preventDefault(); gez(gorevler[ekranNo] || gorevler[0], (gorevler[ekranNo] || gorevler[0]).href); });
 // Gezinti başlamadan önce pencere bakışa göre hafifçe döner
 if (!SAKIN) { let x = 0, y = 0, hx = 0, hy = 0, doner = false; const tur = () => { x += (hx - x) * .08; y += (hy - y) * .08; pencere.style.setProperty("--x", x.toFixed(3)); pencere.style.setProperty("--y", y.toFixed(3)); if ((Math.abs(hx - x) + Math.abs(hy - y) > .003) && $("#d-ogrenci-portali").open) requestAnimationFrame(tur); else doner = false; }; addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || !$("#d-ogrenci-portali").matches(".oturdu")) { hx = hy = 0; return; } hx = e.clientX / innerWidth * 2 - 1; hy = 1 - e.clientY / innerHeight * 2; if (!doner) { doner = true; requestAnimationFrame(tur); } }, { passive: true }); }
 
@@ -106,4 +128,4 @@ $("#logo").addEventListener("pointerdown", () => clearInterval(donen)); $("#logo
 // Logo tuvali sayfa açılırken bir kez çizilir; ilk çizimin yükü kaydırmaya denk gelmez
 lg?.ilk.then(() => { const d = () => { if (!lg.ciz() && !document.documentElement.matches(".metalsiz")) setTimeout(d, 60); }; d(); });
 
-window.sayfa = { sh, kapak, lg, perde, git };
+window.sayfa = { sh, kapak, lg, perde, git, cevir, bolume };
