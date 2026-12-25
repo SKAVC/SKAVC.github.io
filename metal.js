@@ -1,5 +1,5 @@
 // Sıvı metal: uzaklık alanından üç boyutlu krom yazı ve logo çizer. Kütüphane kullanmaz.
-import { tahtaSur } from "./tahta.js?v=7";
+import { tahtaSur } from "./tahta.js?v=8";
 export const SAKIN = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CEK = /[?&]cek/.test(location.search);   // görüntü üretirken kareleri dışarıdan çizdirir
 
@@ -276,12 +276,18 @@ export function dunya(c, { olc, projeler }) {
       return { F, G, e: 1, L: [t(q.T1, q.b, q.yon * (1 - g) * w, q.yon * .55 * (1 - g)), t(q.T0, q.a, -q.yon * g * w, -q.yon * .55 * g)].map((l, j) => j ? { ...l, sis: 1 - D.karan } : l), on: null }; }
     if (D.s > .02 && D.kip) for (let i = 0; i < N; i++) { const k0 = N > 1 ? ((i - D.p) % N + N) % N : 0; for (const k of k0 > N - 1 && N > 1 ? [k0, k0 - N] : [k0]) {
       if (k > 5.5) continue; const v = yeri(F, k, G), h = V[i], T0 = S.t, l = { i, k, hx: F.hx, hy: F.hy, ...v, duz: 0 }; if (k > N - 1) l.op *= yum((N - k - .25) / .6);
-      const on = Math.max(0, 1 - Math.abs(k)); l.y += (.012 * Math.sin(T0 * .8 + i * 1.7) + .010 * h.v) * F.hy * 2; l.ry += .016 * Math.sin(T0 * .5 + i * 2.1); l.z += F.hx * (.06 * h.v - .09 * h.b); l.ry += h.bx * .13 * h.v * on - .14 * h.v * (1 - on); l.rx -= h.by * .10 * h.v * on; if (k > .5) l.x -= F.hx * .10 * h.v; l.ry += h.yx * .055; l.rx -= h.yy * .045; l.y -= Math.abs(h.yy) * .012;   // tahtanın bastığı yana hafifçe yatar
+      const on = Math.max(0, 1 - Math.abs(k)); l.y += (.012 * Math.sin(T0 * .8 + i * 1.7) + .010 * h.v) * F.hy * 2; l.ry += .016 * Math.sin(T0 * .5 + i * 2.1); l.z += F.hx * (.06 * h.v - .09 * h.b); l.ry += h.bx * .13 * h.v * on - .14 * h.v * (1 - on); l.rx -= h.by * .10 * h.v * on; l.ry += h.yx * .030; l.rx -= h.yy * .030; l.y -= Math.abs(h.yy) * .012;   // tahtanın bastığı yana hafifçe yatar
       if (e > 0) { if (Math.abs(k) < .5) { const T = D.kutu || F, b = Math.sin(e * Math.PI); l.duz = e; l.kose = T.kose || 0; for (const a of ["x", "y", "hx", "hy"]) l[a] = yaklas(l[a], T[a], e); l.z = yaklas(l.z, 0, e) + b * F.hy * .35; l.rx = yaklas(l.rx, 0, e) - b * .10; l.ry = yaklas(l.ry, 0, e) - b * .38; l.sis *= 1 - D.karan * yum(e * 1.25); } else { l.z -= e * F.hy * 3; l.op *= Math.max(0, 1 - e * 2.2); } }
       if (l.op * l.sis > .012) L.push(l); } }
+    // Yan yana duran levhalar ne kadar eğilirse eğilsin, karşılıklı kenarları arasında hep boşluk kalır: gerekirse arkadaki yana çekilir
+    const sira = L.filter(l => l.k > -.999).sort((a, b) => a.k - b.k); for (let i = 1; i < sira.length; i++) { const a = sira[i - 1], b = sira[i]; if (a.k >= 1) break; const g = kenarAra(S, a, b), pay = F.hx * .058 - yum(a.k) * F.hx * .9, n = pay - g; b.x += .5 * (n + Math.hypot(n, .02)) * (1 - b.z / KP(S));
+      const w = yum(a.k / .12); if (w > 0) { const A = dondur(a), B = dondur(b), q = Math.max(...[1, -1].map(s => { const x = -b.hx * 1.034, y = s * b.hy * 1.034, d = [B[0] * x + B[1] * y + b.x - a.x, B[3] * x + B[4] * y + b.y - a.y, B[6] * x + B[7] * y + b.z - a.z]; return A[2] * d[0] + A[5] * d[1] + A[8] * d[2]; })) + F.hx * .10; b.z -= w * .5 * (q + Math.hypot(q, .02)) / A[8]; } }   // geçişte biri ötekinin arkasından gelirken yüzeyine değmez
     L.sort((a, b) => b.z - a.z); return { F, G, e, L, on: L.find(l => Math.abs(l.k) < .5) };
   }
   const dondur = l => donme(l.ry + D.egim[0] * (1 - l.duz) * .6, l.rx + D.egim[1] * (1 - l.duz) * .7);
+  // Soldaki levhanın sağ kenarı ile sağdakinin sol kenarı arasında ekranda görünen boşluk (çerçeve dahil)
+  const kenarX = (S, l, yon) => { const m = dondur(l), kal = Math.min(l.hx, l.hy) * .034, kp = KP(S); return [1, -1].map(s => { const x = yon * (l.hx + kal), y = s * (l.hy + kal), t = kp / (kp - (m[6] * x + m[7] * y + l.z)); return D.goz[0] + (m[0] * x + m[1] * y + l.x - D.goz[0]) * t; }); };
+  const kenarAra = (S, a, b) => { const p = kenarX(S, a, 1), q = kenarX(S, b, -1); return Math.min(q[0] - p[0], q[1] - p[1]); };
   const cevre = (l, u) => { const a = l.hx, b = l.hy; u = ((u % 1) + 1) % 1; const z = l.z + .20 + .06 * Math.sin(u * 37.7); u *= (a + b) * 4; let x, y; if (u < 2 * a) [x, y] = [u - a, b]; else if ((u -= 2 * a) < 2 * b) [x, y] = [a, b - u]; else if ((u -= 2 * b) < 2 * a) [x, y] = [a - u, -b]; else [x, y] = [-a, u - 2 * a - b]; return [l.x + x, l.y + y, z]; };
   const adY = S => Y(S, M.giris.y + Math.min(M.giris.boy * .46, M.giris.alt - (ilk ? (ilk.kutu[1] - ilk.pay * .4 + .34) / S.px : 0))), adZ = () => { const h = SAKIN ? 0 : kis(D.s, 0, 1); return -1.3 * h * h; };
   // Sıvı metal parçalar: 0 ana ad, 1 öndeki projenin adı (değişirken ikisi arasında)
@@ -322,7 +328,9 @@ export function dunya(c, { olc, projeler }) {
       if (D.sayfa) { D.sayfa.g = Math.min(1, D.sayfa.g + dt / .72); if (D.yarim && D.sayfa.g > .55) { D.yarim(); D.yarim = null; } if (D.sayfa.g === 1) { D.bitti?.(); D.bitti = null; } }
       // İmleç durunca damlalar birleşip sörf tahtası olur ve sayfada dolaşır (tahta.js). İmleç kıpırdayınca yeniden damlalara ayrılır.
       const gw = S.en / 2 * S.px, gh = S.yuk / 2 * S.px, surf = !SAKIN && D.ac === D.acik && !D.sayfa && !D.sur && (fareVar ? sure > 1.6 : S.t - Math.max(D.dokundu, 0) > (D.s > .5 ? 1.4 : 6)); D.tahta = yaklas(D.tahta, surf ? 1 : 0, u(surf ? 3.4 : 7)); if (!surf && D.tahta < .01) { D.tahta = 0; D.surer = false; }
-      if (D.tahta > 0 && dt) { if (!D.surer) { const b = D.damla[0]; surucu.basla([b.x, b.y, b.z], [b.vx, b.vy, b.vz]); D.surer = true; } const r = surucu.adim(dt); D.tahtaYer = r.p; D.tahtaM = r.M; }
+      if (D.tahta > 0 && dt) { if (!D.surer) { const b = D.damla[0]; surucu.basla([b.x, b.y, b.z], [b.vx, b.vy, b.vz]); D.surer = true; } const r = surucu.adim(dt); D.tahtaYer = r.p; D.tahtaM = r.M;
+        // Sayfa kayınca adla birlikte ekrandan çıktıysa damlaya döner, göründüğü yerden yeniden doğar
+        const uzak = Math.max(...[gw, gh].map((g, i) => Math.abs((r.p[i] - D.goz[i]) * K / (K - r.p[2]) + D.goz[i]) / g)); if (uzak > 1.3) { D.tahta = 0; D.surer = false; } }
       // Tahta bir levhanın önünden geçerken gölgesi cama düşer, levha da onun ağırlığıyla hafifçe yatar
       V.forEach((h_, i) => { const l = D.tahta > .02 && h.L.find(l => l.i === i && l.op > .5); let tx = 0, ty = 0; h_.golge[3] = 0;
         if (l) { const p = D.tahtaYer, kp = KP(S), sx = D.goz[0] + (p[0] - D.goz[0]) * K / (K - p[2]), sy = D.goz[1] + (p[1] - D.goz[1]) * K / (K - p[2]), q = [D.goz[0] + (sx - D.goz[0]) * (kp - p[2]) / kp - l.x, D.goz[1] + (sy - D.goz[1]) * (kp - p[2]) / kp - l.y, p[2] - l.z], m = dondur(l), y = j => m[j] * q[0] + m[3 + j] * q[1] + m[6 + j] * q[2], b = j => m[j] * D.tahtaM[0] + m[3 + j] * D.tahtaM[1] + m[6 + j] * D.tahtaM[2], x_ = y(0), y_ = y(1), z_ = y(2), bx = b(0), by = b(1);
