@@ -1,4 +1,4 @@
-import { dunya, kapakKur, zumu, logo, DILLER, SAKIN } from "./metal.js";
+import { dunya, kapakKur, zumu, logo, DILLER, SAKIN } from "./metal.js?v=7";
 const $ = (s, k = document) => k.querySelector(s), kok = document.documentElement, dar = matchMedia("(max-width: 560px), (max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 1/1) and (max-width: 1000px)"), bek = ms => new Promise(r => setTimeout(r, ms)), sayi = m => m.split(" ").map(Number);
 
 // 1. Tek sahne: ad, levhalar, öndeki projenin metal adı ve damlalar. Yerleri sayfadaki öğelerden ölçülür.
@@ -57,21 +57,22 @@ const kutu = id => id && document.getElementById("d-" + id), acik = () => $("dia
 const hedefi = k => { const e = $("[data-yer]", k), r = e.getBoundingClientRect(); return { x: r.left, y: r.top, en: r.width, boy: r.height, kose: parseFloat(getComputedStyle(e).borderRadius) || 0 }; };
 document.querySelectorAll(".siradaki").forEach(a => { const i = (kimlik.indexOf(a.closest("dialog").id.slice(2)) + 1) % N; a.setAttribute("href", "#" + kimlik[i]); const s = document.createElement("span"); s.textContent = "Sıradaki: "; a.append(s, adi[i]); a.hidden = N < 2; });
 const kare_ = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-async function topla(k, sure) { k.classList.remove("icerik"); if (canli() && !SAKIN) { sh.kip(true); await kare_(); k.classList.remove("oturdu"); await sh.ac(false, hedefi(k), { sure, yarim: () => kok.classList.remove("detayda") }); } else sh?.kip(true); k.classList.remove("oturdu"); k.close(); kilit = 0; }
+async function topla(k, sure) { sh?.dur(false); if (sh) sh.D.karan = k === afis ? gecis.karan() : 0; k.classList.remove("icerik"); if (canli() && !SAKIN) { sh.kip(true); await kare_(); k.classList.remove("oturdu"); await sh.ac(false, hedefi(k), { sure, yarim: () => kok.classList.remove("detayda") }); } else sh?.kip(true); k.classList.remove("oturdu"); k.close(); kilit = 0; if (sh) sh.D.karan = 0; }
 // Adres değişince istek sıraya girer; süren uçuş yarıda bırakılıp olduğu yerden yeni yöne döner
 let mesgul = false, istek = false;
 async function yonlen(ilk) { if (mesgul) { istek = true; sh?.kes(); return; } mesgul = true; try { do { istek = false; await uygula(ilk); ilk = false; } while (istek); } finally { mesgul = false; } }
 async function uygula(ilk) {
   const id = location.hash.slice(1), k = kutu(id), o = acik();
   if (k) {
-    if (k === o && k.matches(".oturdu")) return; const i = kimlik.indexOf(id), once = onde, sayfali = o && o !== k && canli() && !SAKIN && !ilk; if (o && o !== k && !sayfali) await topla(o, .5); if (istek) return;
+    if (k === o && k.matches(".oturdu")) return; sh?.dur(false); const i = kimlik.indexOf(id), once = onde, sayfali = o && o !== k && canli() && !SAKIN && !ilk; if (o && o !== k && !sayfali) await topla(o, .5); if (istek) return;
     if (sh) { await sh.ilk; if (ilk) await kare_(); } if (scrollY !== yerler.bolum) bolume(true); kok.classList.add("detayda"); sh?.ustte(-1);
     if (sayfali) {   // açık projeden sıradakine: kapanıp açılmadan, yan yana iki sayfa gibi kayar
-      o.classList.remove("icerik"); await bek(120); sh.kip(true); const t0 = hedefi(o); await kare_(); resmiEsle(k, i); k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; const t1 = hedefi(k), a = kimlik.indexOf(o.id.slice(2)); const ucar = sh.sayfala(a, i, t0, t1, 1, () => k.classList.add("icerik")); await kare_(); o.classList.remove("oturdu"); o.close(); git(i, true); if (id === "sandwith") kapakYukle(); document.title = `${adi[i]} | Kerim AVCI`; await ucar;
+      o.classList.remove("icerik"); await bek(120); sh.D.karan = o === afis ? gecis.karan() : 0; sh.kip(true); const t0 = hedefi(o); await kare_(); resmiEsle(k, i); k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; if (k === afis) gecis.basa(); const t1 = hedefi(k), a = kimlik.indexOf(o.id.slice(2)); const ucar = sh.sayfala(a, i, t0, t1, 1, () => k.classList.add("icerik")); await kare_(); o.classList.remove("oturdu"); o.close(); git(i, true); if (id === "sandwith") kapakYukle(); document.title = `${adi[i]} | Kerim AVCI`; await ucar;
     } else {
-      git(i, ilk || i !== once); resmiEsle(k, i); if (!k.open) { k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; } if (id === "sandwith") kapakYukle(); document.title = `${adi[i]} | Kerim AVCI`;
+      git(i, ilk || i !== once); resmiEsle(k, i); if (!k.open) { k.showModal(); kilit = 2; k.focus({ preventScroll: true }); k.scrollTop = 0; if (k === afis) gecis.basa(); } if (id === "sandwith") kapakYukle(); document.title = `${adi[i]} | Kerim AVCI`;
       if (canli() && !ilk && !SAKIN) { sh.kip(true); await sh.ac(true, hedefi(k), { sure: .85, yarim: () => k.classList.add("icerik") }); if (istek) return; } else if (sh) { sh.D.ac = sh.D.acik = 1; sh.kip(false); } }
-    if (id === "sandwith") kapak?.basla(); k.classList.add("icerik", "oturdu"); await bek(120); if (!istek) sh?.kip(false); sh?.sayfaBitti();
+    if (id === "sandwith") kapak?.basla(); k.classList.add("icerik", "oturdu"); await bek(120); if (!istek) sh?.kip(false); sh?.sayfaBitti(); if (sh) sh.D.karan = 0;
+    if (k === afis && !istek) { if (canli() && kapak?.veri) sh.dur(true); gecis.isit(); }   // kapak sahneyi bütünüyle örter; altındaki çizilmez
   } else { document.title = "Kerim AVCI"; if (o) await topla(o, .7); if (istek) return; kok.classList.remove("detayda"); if (o) $("a", satir[onde]).focus({ preventScroll: true }); }
 }
 // Levhada o an hangi ekran varsa detay sayfası da onunla açılır
@@ -79,33 +80,63 @@ let ekranNo = 0; function resmiEsle(k, i) { const r = $("picture[data-ekranli]",
 const kapat = () => { if (ictenAcildi) { ictenAcildi = false; history.back(); setTimeout(() => { if (kutu(location.hash.slice(1))) location.replace(ev); }, 400); } else location.replace(ev); };
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey) return; if (a.hash === ev) { e.preventDefault(); return bolume(); } if (!kutu(a.hash.slice(1))) return; e.preventDefault(); if (kutu(location.hash.slice(1))) { history.replaceState(null, "", a.hash); yonlen(); } else { if (location.hash !== ev) history.replaceState(null, "", ev); ictenAcildi = true; history.pushState(null, "", a.hash); yonlen(); } });
 document.querySelectorAll(".detay").forEach(k => { k.addEventListener("cancel", e => { e.preventDefault(); kapat(); }); $(".geri", k).onclick = kapat; });
-history.scrollRestoration = "manual"; addEventListener("popstate", () => yonlen()); if (kutu(location.hash.slice(1))) yonlen(true); else { let y = location.hash === ev ? bolum.offsetTop : 0; try { y = +sessionStorage.getItem("yer") || y; sessionStorage.removeItem("yer"); } catch { } if (y) (sh?.ilk || Promise.resolve()).then(() => scrollTo(0, y)); }
+history.scrollRestoration = "manual"; addEventListener("popstate", () => yonlen()); if (kutu(location.hash.slice(1))) queueMicrotask(() => yonlen(true)); else { let y = location.hash === ev ? bolum.offsetTop : 0; try { y = +sessionStorage.getItem("yer") || y; sessionStorage.removeItem("yer"); } catch { } if (y) (sh?.ilk || Promise.resolve()).then(() => scrollTo(0, y)); }
 
 // SandWith kapağı: öndekiler ve arkadakiler ayrı ayrı kayar, hiçbiri esnemez
-const afis = $("#d-sandwith"), afisYazi = [$(".afis-yazi h2"), $(".afis-alt")], swSatir = satir[kimlik.indexOf("sandwith")], kapak = swSatir && kapakKur($("#afis"), { ad: () => goruntu(swSatir, dar.matches), yer: () => dar.matches ? [.38, 1] : [.5, .5], kay: kaySayi(swSatir), goz: () => sayi(swSatir.dataset[dar.matches ? "gozDar" : "goz"]), karart: () => Math.min(1, afis.scrollTop / (innerHeight * .16)), oynadi: n => { afisYazi.forEach(e => { e.style.transform = `translate3d(${(n[0] * 16).toFixed(2)}px, ${(n[1] * -10).toFixed(2)}px, 0)`; }); } });
+const afis = $("#d-sandwith"), afisYazi = $(".afis-yazi"), afisOge = [$(".afis-yazi h2"), $(".afis-alt")], swSatir = satir[kimlik.indexOf("sandwith")], yumusak = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const kapak = swSatir && kapakKur($("#afis"), { ad: () => goruntu(swSatir, dar.matches), yer: () => dar.matches ? [.38, 1] : [.5, .5], kay: kaySayi(swSatir), goz: () => sayi(swSatir.dataset[dar.matches ? "gozDar" : "goz"]), oynadi: n => { afisOge.forEach(e => { e.style.transform = `translate3d(${(n[0] * 16).toFixed(2)}px, ${(n[1] * -10).toFixed(2)}px, 0)`; }); } });
 // Tuval kapağı çizince altındaki yedek resim kalkar; büyük resim uçuş sırasında bir daha çözülmez
-function kapakYukle() { kapak?.yukle().then(() => { if (kapak.veri) afis.classList.add("cizili"); }).catch(() => { }); }
-if (SAKIN) afis.addEventListener("scroll", () => kapak?.ciz(), { passive: true });
+function kapakYukle() { kapak?.yukle().then(() => { if (!kapak.veri) return; afis.classList.add("cizili"); if (!mesgul && canli() && afis.matches(".oturdu")) sh.dur(true); }).catch(() => { }); }
 dar.addEventListener("change", () => { if (afis.open) kapakYukle(); });
 
+// Kapaktan karelere geçiş: ikisi aynı ekranda üst üste durur, kaydırma yalnız ilerlemeyi (q) değiştirir. Kamera lokantaya doğru ilerler, ışık söner, kareler derinden gelip yerine oturur.
+// Yarıda bırakılınca gidilen yöne doğru kendiliğinden tamamlanır; tekerlek, parmak ve tuşlar her an sözü geri alır.
+const perde = kareleriKur($("#kareler"), afis), gecis = (() => {
+  let q = 0, son = 0, sen = false, kay = null, yon = 1, y0 = 0, bekci = 0, parmak = false; const boy = () => Math.max(1, afis.scrollHeight - afis.clientHeight), hedef = () => Math.max(0, Math.min(1, afis.scrollTop / boy()));
+  function uygula() {
+    const a = yumusak(q / .36), k = afisYazi.style; if (kapak) { kapak.D.q = q; const dur = q > .999 && afis.open; if (!!kapak.durdu !== dur) { if (dur) kapak.ciz(); kapak.dur(dur); } else if (SAKIN) kapak.ciz(); } afis.style.setProperty("--q", q.toFixed(3));
+    k.opacity = Math.max(.002, 1 - a).toFixed(3); k.transform = SAKIN ? "" : `scale(${(1 + .42 * a).toFixed(4)})`; afis.classList.toggle("karede", q > .5); perde.gir(q);
+  }
+  function adimla(z) {
+    const dt = Math.min(.05, Math.max(.001, (z - son) / 1000)); son = z;
+    if (kay && Math.abs(afis.scrollTop - y0) > 2) kay = null;   // ziyaretçi araya girdi
+    if (kay) { kay.t = Math.min(1, kay.t + dt / kay.sure); const e = kay.egri(kay.t); afis.scrollTop = kay.y + (kay.h * boy() - kay.y) * e; y0 = afis.scrollTop; if (kay.t === 1) kay = null; }
+    const h = hedef(), f = h - q; q = Math.abs(f) < .0006 ? h : q + f * (1 - Math.exp(-dt * 11)); uygula(); sen = afis.open && (!!kay || q !== h); if (sen) requestAnimationFrame(adimla);
+  }
+  const uyan = () => { if (SAKIN) { q = hedef(); uygula(); } else if (!sen) { sen = true; son = performance.now(); requestAnimationFrame(adimla); } };
+  const git = (h, sure = 1.5, egri = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2) => { clearTimeout(bekci); if (SAKIN) { afis.scrollTop = h * boy(); return uyan(); } kay = { y: y0 = afis.scrollTop, h, t: 0, sure, egri }; uyan(); };
+  const otur = () => { const h = hedef(); if (parmak || kay || !afis.matches(".oturdu") || h < .004 || h > .996) return; const son_ = yon > 0 ? (h > .05 ? 1 : 0) : (h < .95 ? 0 : 1); git(son_, .45 + .75 * Math.abs(son_ - h), t => 1 - (1 - t) ** 3); };
+  afis.addEventListener("scroll", () => { const y = afis.scrollTop; if (!kay) { if (Math.abs(y - y0) > .5) yon = Math.sign(y - y0); y0 = y; clearTimeout(bekci); bekci = setTimeout(otur, 150); } uyan(); }, { passive: true });
+  const birak = () => { kay = null; }; afis.addEventListener("wheel", birak, { passive: true }); afis.addEventListener("touchstart", () => { parmak = true; birak(); }, { passive: true }); for (const o of ["touchend", "touchcancel"]) afis.addEventListener(o, e => { if (e.touches.length) return; parmak = false; clearTimeout(bekci); bekci = setTimeout(otur, 150); }, { passive: true });
+  afis.addEventListener("keydown", e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) birak(); });
+  // Klavyeyle görünmeyen bir düğmeye gelinince onun ekranına gidilir
+  afis.addEventListener("focusin", e => { if (!afis.matches(".oturdu")) return; if (e.target.closest("#kareler")) { if (hedef() < .99 && kay?.h !== 1) git(1); } else if (e.target.closest(".afis-yazi") && hedef() > .01 && kay?.h !== 0) git(0); });
+  $("#kareGit").onclick = () => { git(1); perde.odak(); };
+  return { git, karan: () => yumusak(q / .68), basa: () => { kay = null; clearTimeout(bekci); q = y0 = 0; yon = 1; uygula(); }, isit: () => perde.isit(), get q() { return q; } };
+})();
+
 // Oyundan Kareler: yedi kare, içinden bakılan bir silindirin üstünde durur. Sürükleme, ok tuşları, yan kaydırma ve düğmeler aynı konumu değiştirir.
-const perde = kareleriKur($("#kareler"), afis);
 function kareleriKur(bolme, kap) {
-  const kutup = $(".perde", bolme), kare = [...kutup.children], K = kare.length, A = 34 * Math.PI / 180, P = { x: 0, hedef: 0, hiz: 0, bak: [0, 0], isaret: [0, 0] }; let en = 1, son = 0, tut = null, surdu = false, sen = false;
+  const kutup = $(".perde", bolme), kare = [...kutup.children], K = kare.length, A = 34 * Math.PI / 180, P = { x: 0, hedef: 0, hiz: 0, bak: [0, 0], isaret: [0, 0], q: 0 }, ek = [$("h2", bolme), $(".perde-alt", bolme)]; let en = 1, son = 0, tut = null, surdu = false, sen = false, prova = false; const hazirK = kare.map(() => false);
   const olcu = () => { en = kare[0].offsetWidth || 1; };
-  function ciz() { const R = en * 1.035 / (2 * Math.tan(A / 2)); kare.forEach((k, i) => { let u = ((i - P.x) % K + K) % K; if (u > K / 2) u -= K; const f = Math.abs(u), t = u * A; k.style.visibility = f > 2.6 ? "hidden" : ""; if (f > 2.6) return;
-    k.style.transform = `translate3d(${(R * Math.sin(t)).toFixed(2)}px, 0, ${(R * (1 - Math.cos(t))).toFixed(2)}px) rotateY(${(-t * 57.2958 + P.bak[0] * 5).toFixed(3)}deg) rotateX(${(P.bak[1] * -4).toFixed(3)}deg)`; k.style.setProperty("--golge", Math.min(.62, f * .5).toFixed(3)); k.style.setProperty("--don", (u * 95 + P.bak[0] * 70).toFixed(1)); }); }
+  // P.q: geçişin neresindeyiz. Kareler ortadakinden başlayarak derinden gelir ve dönerek yerine oturur
+  function ciz() { const R = en * 1.035 / (2 * Math.tan(A / 2)), gir = SAKIN ? 1 : 1 - (1 - Math.max(0, Math.min(1, (P.q - .24) / .76))) ** 3, x = P.x - (1 - gir) * .85; kare.forEach((k, i) => { let u = ((i - x) % K + K) % K; if (u > K / 2) u -= K; const f = Math.abs(u), t = u * A, g = yumusak((P.q - .28 - .05 * Math.min(f, 2)) / .34), uz = 1 - gir; const yok = f > 2.6 || g <= 0 && !hazirK[i]; k.style.visibility = yok ? "hidden" : ""; if (yok) return;
+    k.style.opacity = Math.max(.002, g).toFixed(3); k.style.transform = `translate3d(${(R * Math.sin(t)).toFixed(2)}px, ${(uz * en * .07).toFixed(2)}px, ${(R * (1 - Math.cos(t)) - uz * en * 1.15).toFixed(2)}px) rotateY(${(-t * 57.2958 + P.bak[0] * 5).toFixed(3)}deg) rotateX(${(P.bak[1] * -4 + uz * 16).toFixed(3)}deg)`; k.style.setProperty("--golge", Math.min(.62, f * .5).toFixed(3)); k.style.setProperty("--don", (u * 95 + P.bak[0] * 70).toFixed(1)); });
+    const y = yumusak((P.q - .62) / .34); ek.forEach((e, i) => { e.style.opacity = Math.max(.002, y).toFixed(3); e.style.transform = SAKIN ? "" : `translate3d(0, ${((1 - y) * (i ? 26 : -26)).toFixed(2)}px, 0)`; }); }
   function adimla(z) { const dt = Math.min(.034, (z - son) / 1000 || .016); son = z; const y = 1 - Math.exp(-dt * 5); if (!tut) { P.hiz += ((P.hedef - P.x) * 62 - P.hiz * 14.5) * dt; P.x += P.hiz * dt; } P.bak = P.bak.map((v, i) => v + (P.isaret[i] - v) * y); const durgun = !tut && Math.abs(P.hiz) < .002 && Math.abs(P.hedef - P.x) < .0008 && Math.abs(P.isaret[0] - P.bak[0]) + Math.abs(P.isaret[1] - P.bak[1]) < .003; if (durgun) P.x = P.hedef; ciz(); sen = !durgun && kap.open; if (sen) requestAnimationFrame(adimla); }
   const uyan = () => { if (SAKIN) { P.x = P.hedef; ciz(); } else if (!sen) { sen = true; son = performance.now(); requestAnimationFrame(adimla); } }, git = i => { P.hedef = i; uyan(); }, cevir = n => git(Math.round(P.hedef) + n);
   kutup.addEventListener("pointerdown", e => { if (e.button) return; tut = { x: e.clientX, bas: P.x, son: e.clientX, z: e.timeStamp, id: e.pointerId }; surdu = false; uyan(); });
-  addEventListener("pointermove", e => { if (e.pointerType === "mouse" && kap.open && !SAKIN) { P.isaret = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; uyan(); } if (!tut || e.pointerId !== tut.id) return; const x = e.clientX - tut.x; if (!surdu && Math.abs(x) > 6) { surdu = true; kutup.setPointerCapture(tut.id); kutup.classList.add("tutuldu"); } if (!surdu) return; const s = Math.max(1, e.timeStamp - tut.z) / 1000; P.hiz = P.hiz * .6 - (e.clientX - tut.son) / en / s * .4; tut.son = e.clientX; tut.z = e.timeStamp; P.x = tut.bas - x / en * 1.05; if (SAKIN) ciz(); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse" && kap.open && P.q > .3 && !SAKIN) { P.isaret = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; uyan(); } if (!tut || e.pointerId !== tut.id) return; const x = e.clientX - tut.x; if (!surdu && Math.abs(x) > 6) { surdu = true; kutup.setPointerCapture(tut.id); kutup.classList.add("tutuldu"); } if (!surdu) return; const s = Math.max(1, e.timeStamp - tut.z) / 1000; P.hiz = P.hiz * .6 - (e.clientX - tut.son) / en / s * .4; tut.son = e.clientX; tut.z = e.timeStamp; P.x = tut.bas - x / en * 1.05; if (SAKIN) ciz(); });
   const birak = e => { if (!tut || e.pointerId !== tut.id) return; tut = null; kutup.classList.remove("tutuldu"); if (surdu) { P.hiz = Math.max(-7, Math.min(7, P.hiz)); git(Math.round(P.x + P.hiz * .16)); } }; addEventListener("pointerup", birak); addEventListener("pointercancel", birak);
   kare.forEach((k, i) => k.addEventListener("click", () => { if (surdu) return; let u = ((i - Math.round(P.hedef)) % K + K) % K; if (u > K / 2) u -= K; if (u) cevir(u); }));
   $(".geriye", bolme).onclick = () => cevir(-1); $(".ileri", bolme).onclick = () => cevir(1); bolme.addEventListener("keydown", e => { const y = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (y) { e.preventDefault(); cevir(y); } });
   let yanal = 0; bolme.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); yanal += e.deltaX; if (Math.abs(yanal) > 90) { cevir(Math.sign(yanal)); yanal = 0; } }, { passive: false });
-  // Perde ilk göründüğünde bir kez dönerek yerine oturur
-  let ilk = true; new IntersectionObserver(l => { if (!l.at(-1).isIntersecting) return; olcu(); if (ilk && !SAKIN) { ilk = false; P.x = P.hedef - 2.4; } uyan(); }, { root: kap, threshold: .15 }).observe(bolme); new ResizeObserver(() => { if (kap.open) { olcu(); ciz(); } }).observe(bolme);
-  $("#kareGit").onclick = () => bolme.scrollIntoView({ behavior: SAKIN ? "instant" : "smooth" }); return { P, git };
+  new ResizeObserver(() => { if (kap.open) { olcu(); ciz(); } }).observe(bolme);
+  // Kareler, kapak yerine oturduktan sonra tek tek çözülür; geçiş bir kez kapağın arkasında, görünmeden prova edilir. İlk çizimin yükü gerçek geçişin ortasına denk gelmez
+  let isindi = false; const isit = async () => { if (isindi || SAKIN) return; isindi = true; const dur = () => !kap.matches(".oturdu") || P.q > .01; await bek(350);
+    for (const i of [0, 6, 1, 5, 2, 4, 3]) { if (dur()) { isindi = false; return; } await $("img", kare[i]).decode().catch(() => { }); hazirK[i] = true; ciz(); await bek(50); } if (dur()) { isindi = false; return; }
+    prova = true; bolme.style.zIndex = -1; for (let i = 0; i <= 24 && prova && kap.open; i++) { P.q = i / 24; ciz(); await kare_(); } if (prova) { P.q = 0; ciz(); } prova = false; bolme.style.zIndex = ""; };
+  return { P, git, isit, gir: q => { if (prova && q > 0) { prova = false; bolme.style.zIndex = ""; } else if (prova) return; P.q = q; if (en < 2) olcu(); if (!sen) ciz(); }, odak: () => kutup.focus({ preventScroll: true }) };
 }
 
 // 4. Öğrenci Portalı: gerçek ekranlardan oluşan gezinti sayfanın içinde açılır. Dar ekranda bağlantılar tam ekran gezintiye gider.
@@ -128,4 +159,4 @@ $("#logo").addEventListener("pointerdown", () => clearInterval(donen)); $("#logo
 // Logo tuvali sayfa açılırken bir kez çizilir; ilk çizimin yükü kaydırmaya denk gelmez
 lg?.ilk.then(() => { const d = () => { if (!lg.ciz() && !document.documentElement.matches(".metalsiz")) setTimeout(d, 60); }; d(); });
 
-window.sayfa = { sh, kapak, lg, perde, git, cevir, bolume };
+window.sayfa = { sh, kapak, lg, perde, gecis, git, cevir, bolume };
