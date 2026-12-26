@@ -1,4 +1,4 @@
-import { dunya, kapakKur, zumu, logo, DILLER, SAKIN } from "./metal.js?v=8";
+import { dunya, kapakKur, zumu, logo, DILLER, SAKIN } from "./metal.js?v=9";
 const $ = (s, k = document) => k.querySelector(s), kok = document.documentElement, dar = matchMedia("(max-width: 560px), (max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 1/1) and (max-width: 1000px)"), bek = ms => new Promise(r => setTimeout(r, ms)), sayi = m => m.split(" ").map(Number);
 
 // 1. Tek sahne: ad, levhalar, öndeki projenin metal adı ve damlalar. Yerleri sayfadaki öğelerden ölçülür.

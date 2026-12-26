@@ -1,5 +1,5 @@
 // Sıvı metal: uzaklık alanından üç boyutlu krom yazı ve logo çizer. Kütüphane kullanmaz.
-import { tahtaSur } from "./tahta.js?v=8";
+import { tahtaSur } from "./tahta.js?v=9";
 export const SAKIN = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CEK = /[?&]cek/.test(location.search);   // görüntü üretirken kareleri dışarıdan çizdirir
 
